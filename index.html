@@ -1,263 +1,55 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Принцесса, Мишка и Батыр</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body {
-      background: linear-gradient(180deg, #FFF3E0 0%, #E1F5FE 100%);
-      min-height: 100vh;
-      padding: 16px;
-      color: #333;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .top-bar {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .stars {
-      background: #FFF9C4;
-      border: 2px solid #FBC02D;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-weight: bold;
-      font-size: 16px;
-      color: #F57F17;
-    }
-    .lang-switch {
-      display: flex;
-      background: #fff;
-      border-radius: 20px;
-      padding: 3px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    .lang-btn {
-      border: none;
-      background: none;
-      padding: 6px 12px;
-      border-radius: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 14px;
-      color: #666;
-    }
-    .lang-btn.active {
-      background: #FF7043;
-      color: #fff;
-    }
-    .heroes-box {
-      background: #fff;
-      border-radius: 24px;
-      padding: 20px;
-      width: 100%;
-      max-width: 420px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-      margin-bottom: 16px;
-      position: relative;
-    }
-    .heroes-emoji {
-      font-size: 56px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      animation: bounce 2s infinite;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    .speech-bubble {
-      background: #F1F8E9;
-      border: 2px solid #AED581;
-      border-radius: 18px;
-      padding: 14px;
-      font-size: 16px;
-      line-height: 1.4;
-      color: #2E7D32;
-      font-weight: 500;
-      margin-bottom: 10px;
-    }
-    .voice-btn {
-      background: #4FC3F7;
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 16px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .voice-btn:active { transform: scale(0.95); }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      width: 100%;
-      max-width: 420px;
-    }
-    .card-btn {
-      background: #fff;
-      border: none;
-      border-radius: 20px;
-      padding: 18px 12px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      cursor: pointer;
-      transition: transform 0.15s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-    .card-btn:active { transform: scale(0.95); }
-    .card-icon { font-size: 36px; }
-    .card-title { font-size: 16px; font-weight: bold; color: #333; }
-    .math { border-bottom: 4px solid #42A5F5; }
-    .kaz { border-bottom: 4px solid #26A69A; }
-    .rus { border-bottom: 4px solid #EF5350; }
-    .read { border-bottom: 4px solid #AB47BC; }
-    .full-width {
-      grid-column: span 2;
-      background: linear-gradient(90deg, #FF9800, #FF5722);
-      color: #fff;
-    }
-    .full-width .card-title { color: #fff; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Принцесса, Мишка и Батыр</title>
+<style>
+body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:center;color:#333}
+.top{display:flex;justify-content:space-between;max-width:400px;margin:0 auto 12px;padding-right:35px}
+.star{background:#FFF59D;padding:6px 14px;border-radius:20px;font-weight:bold;border:2px solid #FBC02D}
+.langs{background:#fff;border-radius:20px;padding:3px;box-shadow:0 2px 5px #0002}
+.lbtn{border:none;background:none;padding:8px 14px;border-radius:16px;font-weight:bold;font-size:15px}
+.act{background:#FF7043;color:#fff}
+.box{background:#fff;border-radius:22px;padding:18px;max-width:400px;margin:0 auto 14px;box-shadow:0 4px 12px #0001}
+.emo{font-size:50px;margin-bottom:8px}
+.msg{background:#F1F8E9;border:2px solid #AED581;border-radius:16px;padding:12px;font-size:16px;color:#2E7D32;margin-bottom:10px}
+.vbtn{background:#29B6F6;color:#fff;border:none;padding:8px 16px;border-radius:14px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:0 auto}
+.card{background:#fff;border:none;border-radius:18px;padding:16px 8px;font-weight:bold;font-size:15px;box-shadow:0 3px 8px #0001}
+.full{grid-column:span 2;background:#FF7043;color:#fff;font-size:16px}
+</style>
 </head>
 <body>
-
-  <div class="top-bar">
-    <div class="stars">⭐ <span id="starCount">0</span></div>
-    <div class="lang-switch">
-      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">РУС</button>
-      <button class="lang-btn" id="btn-kz" onclick="setLang('kz')">ҚАЗ</button>
-    </div>
+<div class="top">
+  <div class="star">⭐ <span id="st">0</span></div>
+  <div class="langs">
+    <button class="lbtn act" id="ru" onclick="ch('ru')">РУС</button>
+    <button class="lbtn" id="kz" onclick="ch('kz')">ҚАЗ</button>
   </div>
-
-  <div class="heroes-box">
-    <div class="heroes-emoji" id="heroesAnim">
-      <span>👸</span><span>🧸</span><span>🦸‍♂️</span>
-    </div>
-    <div class="speech-bubble" id="speechText">
-      Привет! Мы Принцесса, Мишка и Батыр! Поможем тебе с домашкой, как мама! Выбирай предмет 👇
-    </div>
-    <button class="voice-btn" onclick="speakText()" id="voiceBtn">🔊 Послушать</button>
-  </div>
-
-  <div class="menu-grid">
-    <button class="card-btn math" onclick="selectSubject('math')">
-      <span class="card-icon">🔢</span>
-      <span class="card-title" id="t-math">Математика</span>
-    </button>
-    <button class="card-btn kaz" onclick="selectSubject('kaz')">
-      <span class="card-icon">🇰🇿</span>
-      <span class="card-title" id="t-kaz">Казахский язык</span>
-    </button>
-    <button class="card-btn rus" onclick="selectSubject('rus')">
-      <span class="card-icon">✍️</span>
-      <span class="card-title" id="t-rus">Русский и прописи</span>
-    </button>
-    <button class="card-btn read" onclick="selectSubject('read')">
-      <span class="card-icon">📚</span>
-      <span class="card-title" id="t-read">Чтение и стихи</span>
-    </button>
-    <button class="card-btn full-width" onclick="praiseChild()">
-      <span class="card-icon">👏</span>
-      <span class="card-title" id="t-praise">Получить похвалу и звёздочку!</span>
-    </button>
-  </div>
-
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-
-    let currentLang = 'ru';
-    let stars = 0;
-
-    const texts = {
-      ru: {
-        welcome: "Привет! Мы Принцесса, Мишка и Батыр! Поможем тебе с домашкой, как мама! Выбирай предмет 👇",
-        voice: "🔊 Послушать",
-        math: "Математика",
-        kaz: "Казахский язык",
-        rus: "Русский и прописи",
-        read: "Чтение и стихи",
-        praiseBtn: "Получить похвалу и звёздочку!",
-        praiseMsg: "Ура! Ты большой молодец! Мишка и Принцесса аплодируют тебе! 👏⭐",
-        subMsg: {
-          math: "Отлично! Давай решим задачку по математике. Вместе мы справимся!",
-          kaz: "Жарайсың! Давай учить казахский язык легко и весело!",
-          rus: "Супер! Подготовим тетрадку и напишем самые красивые буквы!",
-          read: "Здорово! Прочитаем и выучим стишок так, что весь класс залюбуется!"
-        }
-      },
-      kz: {
-        welcome: "Сәлем! Біз Ханшайым, Қонжық және Батырмыз! Сабағыңа анаңдай көмектесеміз! Пәнді таңда 👇",
-        voice: "🔊 Тыңдау",
-        math: "Математика",
-        kaz: "Қазақ тілі",
-        rus: "Орыс тілі және жазу",
-        read: "Әдебиеттік оқу",
-        praiseBtn: "Мақтау мен жұлдызша алу!",
-        praiseMsg: "Алақай! Сен өте ақылдысың! Қонжық пен Ханшайым саған қол соғады! 👏⭐",
-        subMsg: {
-          math: "Тамаша! Математика есебін бірге оңай шығарамыз!",
-          kaz: "Жарайсың! Қазақ тілін қызықты етіп үйренейік!",
-          rus: "Керемет! Дәптерімізді ашып, әдемі әріптер жазайық!",
-          read: "Өте жақсы! Өлеңді мәнерлеп оқып, бәрін таңғалдырайық!"
-        }
-      }
-    };
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
-      document.getElementById('btn-kz').classList.toggle('active', lang === 'kz');
-      
-      const t = texts[lang];
-      document.getElementById('speechText').innerText = t.welcome;
-      document.getElementById('voiceBtn').innerText = t.voice;
-      document.getElementById('t-math').innerText = t.math;
-      document.getElementById('t-kaz').innerText = t.kaz;
-      document.getElementById('t-rus').innerText = t.rus;
-      document.getElementById('t-read').innerText = t.read;
-      document.getElementById('t-praise').innerText = t.praiseBtn;
-    }
-
-    function selectSubject(sub) {
-      document.getElementById('speechText').innerText = texts[currentLang].subMsg[sub];
-      document.getElementById('heroesAnim').innerHTML = '<span>👸✨</span><span>🧸👍</span><span>🦸‍♂️💪</span>';
-    }
-
-    function praiseChild() {
-      stars++;
-      document.getElementById('starCount').innerText = stars;
-      document.getElementById('speechText').innerText = texts[currentLang].praiseMsg;
-      document.getElementById('heroesAnim').innerHTML = '<span>👸👏</span><span>🧸🎉</span><span>🦸‍♂️🌟</span>';
-      if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-    }
-
-    function speakText() {
-      const text = document.getElementById('speechText').innerText;
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = currentLang === 'ru' ? 'ru-RU' : 'kk-KZ';
-        utterance.rate = 0.95;
-        window.speechSynthesis.speak(utterance);
-      }
-    }
-  </script>
+</div>
+<div class="box">
+  <div class="emo" id="em">👸 🧸 🦸‍♂️</div>
+  <div class="msg" id="tx">Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇</div>
+  <button class="vbtn" id="vb" onclick="sp()">🔊 Послушать</button>
+</div>
+<div class="grid">
+  <button class="card" id="m1" onclick="sub('m1')">🔢 Математика</button>
+  <button class="card" id="m2" onclick="sub('m2')">🇰🇿 Казахский</button>
+  <button class="card" id="m3" onclick="sub('m3')">✍️ Прописи</button>
+  <button class="card" id="m4" onclick="sub('m4')">📚 Чтение</button>
+  <button class="card full" id="pr" onclick="win()">👏 Похвала и звёздочка!</button>
+</div>
+<script>
+var l='ru',s=0;
+var d={
+ru:{tx:"Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇",vb:"🔊 Послушать",m1:"🔢 Математика",m2:"🇰🇿 Казахский",m3:"✍️ Прописи",m4:"📚 Чтение",pr:"👏 Похвала и звёздочка!",w:"Ура! Ты молодец! Принцесса и Мишка аплодируют! 👏⭐",s:{m1:"Решим задачку по математике вместе!",m2:"Жарайсың! Учим казахский легко!",m3:"Откроем тетрадь и напишем красиво!",m4:"Прочитаем и выучим стишок!"}},
+kz:{tx:"Сәлем! Біз Ханшайым, Қонжық және Батырмыз! Сабағыңа анаңдай көмектесеміз! Пәнді таңда 👇",vb:"🔊 Тыңдау",m1:"🔢 Математика",m2:"🇰🇿 Қазақ тілі",m3:"✍️ Көркем жазу",m4:"📚 Әдебиеттік оқу",pr:"👏 Мақтау мен жұлдызша!",w:"Алақай! Сен өте ақылдысың! Қонжық пен Ханшайым қол соғады! 👏⭐",s:{m1:"Математика есебін бірге шығарамыз!",m2:"Жарайсың! Қазақ тілін оңай үйренейік!",m3:"Дәптерді ашып, әдемі жазайық!",m4:"Өлеңді мәнерлеп оқып үйренейік!"}}
+};
+function ch(x){l=x;document.getElementById('ru').className=x=='ru'?'lbtn act':'lbtn';document.getElementById('kz').className=x=='kz'?'lbtn act':'lbtn';for(var k in d[x])if(k!='s'&&k!='w')document.getElementById(k).innerText=d[x][k];}
+function sub(k){document.getElementById('tx').innerText=d[l].s[k];document.getElementById('em').innerText='👸✨ 🧸👍 🦸‍♂️💪';}
+function win(){s++;document.getElementById('st').innerText=s;document.getElementById('tx').innerText=d[l].w;document.getElementById('em').innerText='👸👏 🧸🎉 🦸‍♂️🌟';}
+function sp(){var u=new SpeechSynthesisUtterance(document.getElementById('tx').innerText);u.lang=l=='ru'?'ru-RU':'kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u);}
+</script>
 </body>
-  </html>
-  
+</html>
