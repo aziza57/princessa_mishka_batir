@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="https://telegram.org"></script>
+  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Принцесса, Мишка и Батыр</title>
@@ -327,12 +328,21 @@ function win() {
 }
 
 function sp() {
-  var u = new SpeechSynthesisUtterance(document.getElementById('tx').innerText);
-  u.lang = l == 'ru' ? 'ru-RU' : 'kk-KZ';
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
   anim();
-}
+  var txt = document.getElementById('tx').innerText;
+  if ('speechSynthesis' in window && window.speechSynthesis.getVoices().length > 0) {
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = l == 'ru' ? 'ru-RU' : 'kk-KZ';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } else {
+    var langCode = l == 'ru' ? 'ru' : 'kk';
+    var audio = new Audio('https://google.com' + langCode + '&q=' + encodeURIComponent(txt));
+    audio.play().catch(function(){});
+  }
+    }
+    
+
 function openBotChat() {
   if (window.Telegram && window.Telegram.WebApp) {
     window.Telegram.WebApp.close();
