@@ -329,26 +329,14 @@ function win() {
   anim();
 }function sp() {
   anim();
-  var txt = document.getElementById('tx').innerText;
-  if ('speechSynthesis' in window && window.speechSynthesis.getVoices().length > 0) {
-    var u = new SpeechSynthesisUtterance(txt);
+  if ('speechSynthesis' in window) {
+    var u = new SpeechSynthesisUtterance(document.getElementById('tx').innerText);
     u.lang = l == 'ru' ? 'ru-RU' : 'kk-KZ';
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
-  } else {
-    var voice = l == 'ru' ? 'Maxim' : 'Aigul';
-    var url = 'https://api.streamelements.com' + voice + '&text=' + encodeURIComponent(txt);
-    var audio = new Audio(url);
-    audio.play().catch(function() {
-      if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.showAlert("На телефоне в Telegram озвучка ограничена — напиши или отправь голос боту в чат!");
-      }
-    });
   }
 }
-  
-
-function sp() {
+                
     
 
 function openBotChat() {
