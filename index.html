@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Принцесса, Мишка и Батыр</title>
-<link href="https://googleapis.com" rel="stylesheet">
+<title>Принцесса, Мишка и Батыр</tittm" rel="stylesheet">
+
 <style>
 body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:center;color:#333}
 .top{display:flex;justify-content:space-between;max-width:400px;margin:0 auto 12px;padding-right:35px}
@@ -211,3 +211,125 @@ function ch(x) {
 }
 
 function sub(k) {
+  document.getElementById('tx').innerText = d[l].s[k];
+  document.getElementById('mbox').style.display = (k == 'm1') ? 'block' : 'none';
+  document.getElementById('kbox').style.display = (k == 'm2') ? 'block' : 'none';
+  document.getElementById('pbox').style.display = (k == 'm3') ? 'block' : 'none';
+  document.getElementById('rbox').style.display = (k == 'm4') ? 'block' : 'none';
+  if (k == 'm1') gen();
+  if (k == 'm2') showK();
+  if (k == 'm4') showR();
+  anim();
+}
+
+function setLv(n) {
+  lv = n;
+  document.getElementById('lv1').className = n == 1 ? 'lvbtn lvact' : 'lvbtn';
+  document.getElementById('lv2').className = n == 2 ? 'lvbtn lvact' : 'lvbtn';
+  gen();
+}
+
+function gen() {
+  var a, b;
+  if (lv == 1) {
+    a = Math.floor(Math.random() * 9) + 4;
+    b = Math.floor(Math.random() * 8) + 2;
+    if (Math.random() > 0.4) {
+      ans = a + b;
+      document.getElementById('mtask').innerText = a + ' + ' + b + ' = ?';
+      htxt = l == 'ru' ? `Дополни ${a} до 10, а потом прибавь остаток!` : `${a} санын 10-ға дейін толықтыр да, қалғанын қос!`;
+    } else {
+      if (a < b) { var t = a; a = b; b = t; }
+      ans = a - b;
+      document.getElementById('mtask').innerText = a + ' − ' + b + ' = ?';
+      htxt = l == 'ru' ? `Вычитай по частям: сначала до 10, потом остальное!` : `Бөліп азайт: алдымен 10-ға дейін, сосын қалғанын!`;
+    }
+  } else {
+    if (Math.random() > 0.5) {
+      a = Math.floor(Math.random() * 7) + 3;
+      b = Math.floor(Math.random() * 8) + 2;
+      ans = a * b;
+      document.getElementById('mtask').innerText = a + ' × ' + b + ' = ?';
+      htxt = l == 'ru' ? `Сложи число ${a} само с собой ${b} раз(а)!` : `${a} санын өзіне ${b} рет қос!`;
+    } else {
+      a = Math.floor(Math.random() * 30) + 15;
+      b = Math.floor(Math.random() * 25) + 12;
+      ans = a + b;
+      document.getElementById('mtask').innerText = a + ' + ' + b + ' = ?';
+      htxt = l == 'ru' ? `Сначала сложи десятки, потом единицы!` : `Алдымен ондықтарды, сосын бірліктерді қос!`;
+    }
+  }
+  document.getElementById('minp').value = '';
+}
+
+function hint() {
+  document.getElementById('tx').innerText = '💡 ' + htxt;
+  anim();
+}
+
+function chk() {
+  var v = parseInt(document.getElementById('minp').value);
+  if (v === ans) {
+    win();
+    setTimeout(gen, 1200);
+  } else {
+    document.getElementById('tx').innerText = d[l].bad;
+    anim();
+  }
+}
+
+function showK() {
+  document.getElementById('kword').innerText = kw[ki].kz;
+  document.getElementById('ktr').innerText = kw[ki].ru;
+}
+
+function nxtK() {
+  ki = (ki + 1) % kw.length;
+  showK();
+  anim();
+}
+
+function spk() {
+  var u = new SpeechSynthesisUtterance(kw[ki].kz);
+  u.lang = 'kk-KZ';
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+  anim();
+}
+
+function showR() {
+  document.getElementById('rtext').innerText = rt[l][ri % rt[l].length];
+}
+
+function nxtR() {
+  ri++;
+  showR();
+  anim();
+}
+
+function spr() {
+  var u = new SpeechSynthesisUtterance(document.getElementById('rtext').innerText);
+  u.lang = l == 'ru' ? 'ru-RU' : 'kk-KZ';
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+  anim();
+}
+
+function win() {
+  s++;
+  document.getElementById('st').innerText = s;
+  document.getElementById('tx').innerText = d[l].w;
+  anim();
+}
+
+function sp() {
+  var u = new SpeechSynthesisUtterance(document.getElementById('tx').innerText);
+  u.lang = l == 'ru' ? 'ru-RU' : 'kk-KZ';
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+  anim();
+}
+</script>
+</body>
+</html>
+
