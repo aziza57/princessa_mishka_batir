@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><script src="https://telegram.org"></script>
+<head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+  
   
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -325,9 +327,7 @@ function win() {
   document.getElementById('st').innerText = s;
   document.getElementById('tx').innerText = d[l].w;
   anim();
-}
-
-function sp() {
+}function sp() {
   anim();
   var txt = document.getElementById('tx').innerText;
   if ('speechSynthesis' in window && window.speechSynthesis.getVoices().length > 0) {
@@ -336,11 +336,19 @@ function sp() {
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   } else {
-    var langCode = l == 'ru' ? 'ru' : 'kk';
-    var audio = new Audio('https://google.com' + langCode + '&q=' + encodeURIComponent(txt));
-    audio.play().catch(function(){});
+    var voice = l == 'ru' ? 'Maxim' : 'Aigul';
+    var url = 'https://api.streamelements.com' + voice + '&text=' + encodeURIComponent(txt);
+    var audio = new Audio(url);
+    audio.play().catch(function() {
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.showAlert("На телефоне в Telegram озвучка ограничена — напиши или отправь голос боту в чат!");
+      }
+    });
   }
-    }
+}
+  
+
+function sp() {
     
 
 function openBotChat() {
