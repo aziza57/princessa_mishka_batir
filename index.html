@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Принцесса, Мишка и Батыр</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:center;color:#333}
 .top{display:flex;justify-content:space-between;max-width:400px;margin:0 auto 12px;padding-right:35px}
@@ -21,6 +22,10 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:0 auto}
 .card{background:#fff;border:none;border-radius:18px;padding:16px 8px;font-weight:bold;font-size:15px;box-shadow:0 3px 8px #0001}
 .full{grid-column:span 2;background:#FF7043;color:#fff;font-size:16px}
+.pbox{display:none;background:#fff;border-radius:22px;padding:14px;max-width:400px;margin:0 auto 14px;box-shadow:0 4px 12px #0001;text-align:left}
+.pinp{width:100%;padding:12px;font-size:16px;border:2px solid #29B6F6;border-radius:14px;box-sizing:border-box;margin-bottom:10px}
+.sheet{min-height:140px;padding:8px 14px;border:1px solid #B3E5FC;border-radius:12px;background-color:#FDFDFD;background-image:repeating-linear-gradient(transparent,transparent 39px,#81D4FA 40px),repeating-linear-gradient(115deg,transparent,transparent 28px,rgba(129,212,250,0.35) 29px);font-family:'Caveat',cursive;font-size:38px;line-height:40px;color:#1A237E;word-break:break-word}
+.dbtn{width:100%;margin-top:10px;padding:12px;background:#66BB6A;border:none;border-radius:14px;font-size:15px;font-weight:bold;color:#fff}
 </style>
 </head>
 <body>
@@ -36,6 +41,11 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
   <div class="msg" id="tx">Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇</div>
   <button class="vbtn" id="vb" onclick="sp()">🔊 Послушать</button>
 </div>
+<div class="pbox" id="pbox">
+  <input type="text" id="pinp" class="pinp" placeholder="Введи слово или букву (Ана, Әже, Мама)..." oninput="document.getElementById('sheet').innerText=this.value">
+  <div class="sheet" id="sheet">Сәлем! Привет!</div>
+  <button class="dbtn" id="dbtn" onclick="win()">✅ Написал(а) в тетради (+1 ⭐)</button>
+</div>
 <div class="grid">
   <button class="card" id="m1" onclick="sub('m1')">🔢 Математика</button>
   <button class="card" id="m2" onclick="sub('m2')">🇰🇿 Казахский</button>
@@ -46,12 +56,12 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
 <script>
 var l='ru',s=0;
 var d={
-ru:{tx:"Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇",vb:"🔊 Послушать",m1:"🔢 Математика",m2:"🇰🇿 Казахский",m3:"✍️ Прописи",m4:"📚 Чтение",pr:"👏 Похвала и звёздочка!",w:"Ура! Ты молодец! Принцесса и Мишка аплодируют! 👏⭐",s:{m1:"Решим задачку по математике вместе!",m2:"Жарайсың! Учим казахский легко!",m3:"Откроем тетрадь и напишем красиво!",m4:"Прочитаем и выучим стишок!"}},
-kz:{tx:"Сәлем! Біз Ханшайым, Қонжық және Батырмыз! Сабағыңа анаңдай көмектесеміз! Пәнді таңда 👇",vb:"🔊 Тыңдау",m1:"🔢 Математика",m2:"🇰🇿 Қазақ тілі",m3:"✍️ Көркем жазу",m4:"📚 Әдебиеттік оқу",pr:"👏 Мақтау мен жұлдызша!",w:"Алақай! Сен өте ақылдысың! Қонжық пен Ханшайым қол соғады! 👏⭐",s:{m1:"Математика есебін бірге шығарамыз!",m2:"Жарайсың! Қазақ тілін оңай үйренейік!",m3:"Дәптерді ашып, әдемі жазайық!",m4:"Өлеңді мәнерлеп оқып үйренейік!"}}
+ru:{tx:"Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇",vb:"🔊 Послушать",m1:"🔢 Математика",m2:"🇰🇿 Казахский",m3:"✍️ Прописи",m4:"📚 Чтение",pr:"👏 Похвала и звёздочка!",dbtn:"✅ Написал(а) в тетради (+1 ⭐)",ph:"Введи слово или букву (Ана, Әже, Мама)...",w:"Ура! Ты молодец! Принцесса и Мишка аплодируют! 👏⭐",s:{m1:"Решим задачку по математике вместе!",m2:"Жарайсың! Учим казахский легко!",m3:"Напиши слово сверху и красиво перепиши его в тетрадь!",m4:"Прочитаем и выучим стишок!"}},
+kz:{tx:"Сәлем! Біз Ханшайым, Қонжық және Батырмыз! Сабағыңа анаңдай көмектесеміз! Пәнді таңда 👇",vb:"🔊 Тыңдау",m1:"🔢 Математика",m2:"🇰🇿 Қазақ тілі",m3:"✍️ Көркем жазу",m4:"📚 Әдебиеттік оқу",pr:"👏 Мақтау мен жұлдызша!",dbtn:"✅ Дәптерге жаздым (+1 ⭐)",ph:"Сөз немесе әріп жаз (Ана, Әже, Батыр)...",w:"Алақай! Сен өте ақылдысың! Қонжық пен Ханшайым қол соғады! 👏⭐",s:{m1:"Математика есебін бірге шығарамыз!",m2:"Жарайсың! Қазақ тілін оңай үйренейік!",m3:"Жоғарыға сөз жазып, дәптерге әдемі көшіріп жаз!",m4:"Өлеңді мәнерлеп оқып үйренейік!"}}
 };
 function anim(){var e=document.getElementById('im');e.classList.remove('jump');void e.offsetWidth;e.classList.add('jump');}
-function ch(x){l=x;document.getElementById('ru').className=x=='ru'?'lbtn act':'lbtn';document.getElementById('kz').className=x=='kz'?'lbtn act':'lbtn';for(var k in d[x])if(k!='s'&&k!='w')document.getElementById(k).innerText=d[x][k];anim();}
-function sub(k){document.getElementById('tx').innerText=d[l].s[k];anim();}
+function ch(x){l=x;document.getElementById('ru').className=x=='ru'?'lbtn act':'lbtn';document.getElementById('kz').className=x=='kz'?'lbtn act':'lbtn';for(var k in d[x])if(k!='s'&&k!='w'&&k!='ph')document.getElementById(k).innerText=d[x][k];document.getElementById('pinp').placeholder=d[x].ph;anim();}
+function sub(k){document.getElementById('tx').innerText=d[l].s[k];document.getElementById('pbox').style.display=(k=='m3')?'block':'none';anim();}
 function win(){s++;document.getElementById('st').innerText=s;document.getElementById('tx').innerText=d[l].w;anim();}
 function sp(){var u=new SpeechSynthesisUtterance(document.getElementById('tx').innerText);u.lang=l=='ru'?'ru-RU':'kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u);anim();}
 </script>
