@@ -95,7 +95,10 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
   <button class="card" id="m2" onclick="sub('m2')">🇰🇿 Казахский</button>
   <button class="card" id="m3" onclick="sub('m3')">✍️ Прописи</button>
   <button class="card" id="m4" onclick="sub('m4')">📚 Чтение</button>
-  <button class="card full" id="pr" onclick="win()">👏 Похвала и звёздочка!</button>
+  <button class="card full" id="pr" onclick="win()">👏 Похвала и звёздочка!</button> <button class="card full" id="btn-bot-chat" onclick="openBotChat()" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; margin-top: 10px;">
+  📸 Проверить фото / 🎤 Голос
+  </button>
+  
 </div>
 <script>
 var l = 'ru';
@@ -330,6 +333,13 @@ function sp() {
   speechSynthesis.speak(u);
   anim();
 }
+function openBotChat() {
+  if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.close();
+  } else {
+    alert("Открой чат с ботом в Telegram, чтобы отправить фото или голос!");
+  }
+  }
 </script>
 </body>
 </html>
