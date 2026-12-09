@@ -37,7 +37,7 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
 .kcard{background:#FFF3E0;border:2px solid #FFB74D;border-radius:16px;padding:16px;text-align:center;margin-bottom:10px}
 .kword{font-size:28px;font-weight:bold;color:#E65100;margin-bottom:4px}
 .ktr{font-size:18px;color:#5D4037}
-.rtext{background:#F3E5F5;border:2px solid #CE93D8;border-radius:16px;padding:14px;font-size:17px;line-height:1.45;color:#4A148C;white-space:pre-line;margin-bottom:10px}
+.rtext{background:#F3E5F5;border:2px solid #CE93D8;border-radius:16px;padding:14px;font-size:17px;line-height:1.45;color:#4A148C;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -108,14 +108,14 @@ var kw=[
 ];
 var rt={
 ru:[
-"У Лукоморья дуб зелёный;\nЗлатая цепь на дубе том:\nИ днём и ночью кот учёный\nВсё ходит по цепи кругом...",
-"Белая берёза\nПод моим окном\nПринакрылась снегом,\nТочно серебром.",
-"Скороговорка:\nОт топота копыт пыль по полю летит!\n(Повтори 3 раза быстро и чётко!)"
+"У Лукоморья дуб зелёный; златая цепь на дубе том: и днём и ночью кот учёный всё ходит по цепи кругом...",
+"Белая берёза под моим окном принакрылась снегом, точно серебром.",
+"Скороговорка: От топота копыт пыль по полю летит! (Повтори 3 раза быстро и чётко!)"
 ],
 kz:[
-"Отан — оттан да ыстық,\nТуған жер — тұғырың.\n(Абай атамыздың өсиеті)",
-"Ақ қар жауды далаға,\nҚыс келді ғой балаға.\nШаңғы теуіп ойнаймыз,\nҚызыққа еш тоймаймыз!",
-"Жаңылтпаш:\nАра, ара, аралар,\nОрман бойын аралар.\n(3 рет тез әрі анық айтып көр!)"
+"Отан — оттан да ыстық, туған жер — тұғырың. (Абай атамыздың өсиеті)",
+"Ақ қар жауды далаға, қыс келді ғой балаға. Шаңғы теуіп ойнаймыз, қызыққа еш тоймаймыз!",
+"Жаңылтпаш: Ара, ара, аралар, орман бойын аралар. (3 рет тез әрі анық айтып көр!)"
 ]
 };
 var d={
@@ -125,4 +125,4 @@ kz:{tx:"Сәлем! Біз Ханшайым, Қонжық және Батырм�
 function anim(){var e=document.getElementById('im');e.classList.remove('jump');void e.offsetWidth;e.classList.add('jump');}
 function ch(x){l=x;document.getElementById('ru').className=x=='ru'?'lbtn act':'lbtn';document.getElementById('kz').className=x=='kz'?'lbtn act':'lbtn';for(var k in d[x])if(document.getElementById(k)&&k!='s')document.getElementById(k).innerText=d[x][k];document.getElementById('pinp').placeholder=d[x].ph;gen();showR();anim();}
 function sub(k){document.getElementById('tx').innerText=d[l].s[k];document.getElementById('mbox').style.display=(k=='m1')?'block':'none';document.getElementById('kbox').style.display=(k=='m2')?'block':'none';document.getElementById('pbox').style.display=(k=='m3')?'block':'none';document.getElementById('rbox').style.display=(k=='m4')?'block':'none';if(k=='m1')gen();if(k=='m2')showK();if(k=='m4')showR();anim();}
-  
+function setLv(n){lv=n;document.getElementById('lv1').className=n==1?'lvbtn lvact':'lvbtn';document.getElementById('lv2').className=n==2?'lvbtn lvact':'lvbtn';gen();}
