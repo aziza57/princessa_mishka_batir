@@ -125,3 +125,4 @@ kz:{tx:"Сәлем! Біз Ханшайым, Қонжық және Батырм�
 function anim(){var e=document.getElementById('im');e.classList.remove('jump');void e.offsetWidth;e.classList.add('jump');}
 function ch(x){l=x;document.getElementById('ru').className=x=='ru'?'lbtn act':'lbtn';document.getElementById('kz').className=x=='kz'?'lbtn act':'lbtn';for(var k in d[x])if(document.getElementById(k)&&k!='s')document.getElementById(k).innerText=d[x][k];document.getElementById('pinp').placeholder=d[x].ph;gen();showR();anim();}
 function sub(k){document.getElementById('tx').innerText=d[l].s[k];document.getElementById('mbox').style.display=(k=='m1')?'block':'none';document.getElementById('kbox').style.display=(k=='m2')?'block':'none';document.getElementById('pbox').style.display=(k=='m3')?'block':'none';document.getElementById('rbox').style.display=(k=='m4')?'block':'none';if(k=='m1')gen();if(k=='m2')showK();if(k=='m4')showR();anim();}
+  
