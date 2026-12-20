@@ -339,13 +339,18 @@ function win() {
                 
     
 
-function openBotChat() {
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.close();
-  } else {
-    alert("Открой чат с ботом в Telegram, чтобы отправить фото или голос!");
+    function openBotChat() {
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.openTelegramLink('https://t.me/princess_mishka_bot');
+      window.Telegram.WebApp.close();
+    } else {
+      window.open('https://t.me/princess_mishka_bot', '_blank');
+    }
   }
-  }
+</script>
+</body>
+</html>
+
 </script>
 </body>
 </html>
