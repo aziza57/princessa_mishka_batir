@@ -2,13 +2,9 @@
 <html lang="ru">
 <head>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  
-  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Принцесса, Мишка и Батыр</title>
-  
-
 <style>
 body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:center;color:#333}
 .top{display:flex;justify-content:space-between;max-width:400px;margin:0 auto 12px;padding-right:35px}
@@ -17,10 +13,12 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
 .lbtn{border:none;background:none;padding:8px 14px;border-radius:16px;font-weight:bold;font-size:15px}
 .act{background:#FF7043;color:#fff}
 .box{background:#fff;border-radius:22px;padding:14px;max-width:400px;margin:0 auto 14px;box-shadow:0 4px 12px #0001}
-.hero{width:100%;max-height:175px;object-fit:cover;border-radius:16px;margin-bottom:10px;animation:b 2.5s infinite}
-@keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;animation:b 2.5s infinite}
+.hbox{position:relative;width:100%;height:145px;border-radius:16px;overflow:hidden;background:#FFF3E0;border:2px solid #FFE082}
+.hbox video{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:top center;pointer-events:none}
+@keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .jump{animation:j 0.6s ease 2!important}
-@keyframes j{0%,100%{transform:scale(1)}50%{transform:scale(1.06) rotate(2deg)}}
+@keyframes j{0%,100%{transform:scale(1)}50%{transform:scale(1.05) rotate(1.5deg)}}
 .msg{background:#F1F8E9;border:2px solid #AED581;border-radius:16px;padding:12px;font-size:16px;color:#2E7D32;margin-bottom:10px}
 .vbtn{background:#29B6F6;color:#fff;border:none;padding:8px 16px;border-radius:14px;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:0 auto}
@@ -45,312 +43,48 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="star">⭐ <span id="st">0</span></div>
-  <div class="langs">
-    <button class="lbtn act" id="ru" onclick="ch('ru')">РУС</button>
-    <button class="lbtn" id="kz" onclick="ch('kz')">ҚАЗ</button>
-  </div>
-</div>
+<div class="top"><div class="star">⭐ <span id="st">0</span></div><div class="langs"><button class="lbtn act" id="ru" onclick="ch('ru')">РУС</button><button class="lbtn" id="kz" onclick="ch('kz')">ҚАЗ</button></div></div>
 <div class="box">
-  <img src="characters_640x360.jpg" class="hero" id="im">
-  <div class="msg" id="tx">Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇</div>
-  <button class="vbtn" id="vb" onclick="sp()">🔊 Послушать</button>
+<div class="heroes" id="im">
+<div class="hbox"><video src="PixVerse_V6_Image_Text_540P_Cute_3D_cartoon_pr.mp4" autoplay loop muted playsinline></video></div>
+<div class="hbox"><video src="kling_20261221_VIDEO_Friendly_3_5270_0.mp4" autoplay loop muted playsinline></video></div>
+<div class="hbox"><video src="kling_20261221_VIDEO_Cute_3D_ca_5222_0.mp4" autoplay loop muted playsinline></video></div>
+</div>
+<div class="msg" id="tx">Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇</div>
+<button class="vbtn" id="vb" onclick="sp()">🔊 Послушать</button>
 </div>
 <div class="mbox" id="mbox">
-  <div class="lvl">
-    <button class="lvbtn lvact" id="lv1" onclick="setLv(1)">1–2 класс</button>
-    <button class="lvbtn" id="lv2" onclick="setLv(2)">3–4 класс</button>
-  </div>
-  <div class="task" id="mtask">7 + 5 = ?</div>
-  <div class="mrow">
-    <input type="number" id="minp" class="minp" placeholder="?">
-    <button class="cbtn" id="cbtn" onclick="chk()">✅ Проверить</button>
-  </div>
-  <button class="hbtn" id="hbtn" onclick="hint()">💡 Подсказка героев</button>
+<div class="lvl"><button class="lvbtn lvact" id="lv1" onclick="setLv(1)">1–2 класс</button><button class="lvbtn" id="lv2" onclick="setLv(2)">3–4 класс</button></div>
+<div class="task" id="mtask">7 + 5 = ?</div>
+<div class="mrow"><input type="number" id="minp" class="minp" placeholder="?"><button class="cbtn" id="cbtn" onclick="chk()">✅ Проверить</button></div>
+<button class="hbtn" id="hbtn" onclick="hint()">💡 Подсказка героев</button>
 </div>
 <div class="kbox" id="kbox">
-  <div class="kcard">
-    <div class="kword" id="kword">Рақмет!</div>
-    <div class="ktr" id="ktr">Спасибо!</div>
-  </div>
-  <div class="mrow">
-    <button class="cbtn" style="background:#29B6F6" id="kvb" onclick="spk()">🔊 Произнести</button>
-    <button class="cbtn" id="knxt" onclick="nxtK()">Следующее ➡️</button>
-  </div>
-  <button class="dbtn" id="kwin" onclick="win()">✅ Выучил(а) слово (+1 ⭐)</button>
+<div class="kcard"><div class="kword" id="kword">Рақмет!</div><div class="ktr" id="ktr">Спасибо!</div></div>
+<div class="mrow"><button class="cbtn" style="background:#29B6F6" id="kvb" onclick="spk()">🔊 Произнести</button><button class="cbtn" id="knxt" onclick="nxtK()">Следующее ➡️</button></div>
+<button class="dbtn" id="kwin" onclick="win()">✅ Выучил(а) слово (+1 ⭐)</button>
 </div>
 <div class="pbox" id="pbox">
-  <input type="text" id="pinp" class="pinp" placeholder="Введи слово или букву (Ана, Әже, Мама)..." oninput="document.getElementById('sheet').innerText=this.value">
-  <div class="sheet" id="sheet">Сәлем! Привет!</div>
-  <button class="dbtn" id="dbtn" onclick="win()">✅ Написал(а) в тетради (+1 ⭐)</button>
+<input type="text" id="pinp" class="pinp" placeholder="Введи слово или букву (Ана, Әже, Мама)..." oninput="document.getElementById('sheet').innerText=this.value">
+<div class="sheet" id="sheet">Сәлем! Привет!</div>
+<button class="dbtn" id="dbtn" onclick="win()">✅ Написал(а) в тетради (+1 ⭐)</button>
 </div>
 <div class="rbox" id="rbox">
-  <div class="rtext" id="rtext"></div>
-  <div class="mrow">
-    <button class="cbtn" style="background:#29B6F6" id="rvb" onclick="spr()">🔊 Послушать</button>
-    <button class="cbtn" id="rnxt" onclick="nxtR()">Другой текст ➡️</button>
-  </div>
-  <button class="dbtn" id="rwin" onclick="win()">✅ Прочитал(а) вслух (+1 ⭐)</button>
+<div class="rtext" id="rtext"></div>
+<div class="mrow"><button class="cbtn" style="background:#29B6F6" id="rvb" onclick="spr()">🔊 Послушать</button><button class="cbtn" id="rnxt" onclick="nxtR()">Другой текст ➡️</button></div>
+<button class="dbtn" id="rwin" onclick="win()">✅ Прочитал(а) вслух (+1 ⭐)</button>
 </div>
 <div class="grid">
-  <button class="card" id="m1" onclick="sub('m1')">🔢 Математика</button>
-  <button class="card" id="m2" onclick="sub('m2')">🇰🇿 Казахский</button>
-  <button class="card" id="m3" onclick="sub('m3')">✍️ Прописи</button>
-  <button class="card" id="m4" onclick="sub('m4')">📚 Чтение</button>
-  <button class="card full" id="pr" onclick="win()">👏 Похвала и звёздочка!</button> <button class="card full" id="btn-bot-chat" onclick="openBotChat()" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; margin-top: 10px;">
-  📸 Проверить фото / 🎤 Голос
-  </button>
-  
+<button class="card" id="m1" onclick="sub('m1')">🔢 Математика</button>
+<button class="card" id="m2" onclick="sub('m2')">🇰🇿 Казахский</button>
+<button class="card" id="m3" onclick="sub('m3')">✍️ Прописи</button>
+<button class="card" id="m4" onclick="sub('m4')">📚 Чтение</button>
+<button class="card full" id="pr" onclick="win()">👏 Похвала и звёздочка!</button>
+<button class="card full" id="btn-bot-chat" onclick="openBotChat()" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;margin-top:10px">📸 Проверить фото / 🎤 Голос</button>
 </div>
 <script>
-var l = 'ru';
-var s = 0;
-var lv = 1;
-var ans = 12;
-var htxt = '';
-var ki = 0;
-var ri = 0;
-
-var kw = [
-  {kz: `Сәлем! Қалың қалай?`, ru: `Привет! Как дела?`},
-  {kz: `Рақмет! Көп рақмет!`, ru: `Спасибо! Большое спасибо!`},
-  {kz: `Мен мектепке барамын`, ru: `Я иду в школу`},
-  {kz: `Ана, Әке, Әже, Ата`, ru: `Мама, Папа, Бабушка, Дедушка`},
-  {kz: `Бүгін ауа райы тамаша!`, ru: `Сегодня отличная погода!`},
-  {kz: `Мен оқуды жақсы көремін`, ru: `Я люблю учиться`}
-];
-
-var rt = {
-  ru: [
-    `У Лукоморья дуб зелёный; златая цепь на дубе том: и днём и ночью кот учёный всё ходит по цепи кругом...`,
-    `Белая берёза под моим окном принакрылась снегом, точно серебром.`,
-    `Скороговорка: От топота копыт пыль по полю летит! (Повтори 3 раза быстро и чётко!)`
-  ],
-  kz: [
-    `Отан — оттан да ыстық, туған жер — тұғырың. (Абай атамыздың өсиеті)`,
-    `Ақ қар жауды далаға, қыс келді ғой балаға. Шаңғы теуіп ойнаймыз, қызыққа еш тоймаймыз!`,
-    `Жаңылтпаш: Ара, ара, аралар, орман бойын аралар. (3 рет тез әрі анық айтып көр!)`
-  ]
-};
-
-var d = {
-  ru: {
-    tx: `Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇`,
-    vb: `🔊 Послушать`,
-    m1: `🔢 Математика`,
-    m2: `🇰🇿 Казахский`,
-    m3: `✍️ Прописи`,
-    m4: `📚 Чтение`,
-    pr: `👏 Похвала и звёздочка!`,
-    dbtn: `✅ Написал(а) в тетради (+1 ⭐)`,
-    ph: `Введи слово или букву (Ана, Әже, Мама)...`,
-    lv1: `1–2 класс`,
-    lv2: `3–4 класс`,
-    cbtn: `✅ Проверить`,
-    hbtn: `💡 Подсказка героев`,
-    kvb: `🔊 Произнести`,
-    knxt: `Следующее ➡️`,
-    kwin: `✅ Выучил(а) слово (+1 ⭐)`,
-    rvb: `🔊 Послушать`,
-    rnxt: `Другой текст ➡️`,
-    rwin: `✅ Прочитал(а) вслух (+1 ⭐)`,
-    bad: `Почти! Попробуй ещё раз или нажми подсказку 💡`,
-    w: `Ура! Ты молодец! Принцесса и Мишка аплодируют! 👏⭐`,
-    s: {
-      m1: `Решим задачку по математике вместе!`,
-      m2: `Послушай фразу на казахском и повтори её вслух!`,
-      m3: `Напиши слово сверху и красиво перепиши его в тетрадь!`,
-      m4: `Прочитай текст выразительно, а мы послушаем!`
-    }
-  },
-  kz: {
-    tx: `Сәлем! Біз Ханшайым, Қонжық және Батырмыз! Сабағыңа анаңдай көмектесеміз! Пәнді таңда 👇`,
-    vb: `🔊 Тыңдау`,
-    m1: `🔢 Математика`,
-    m2: `🇰🇿 Қазақ тілі`,
-    m3: `✍️ Көркем жазу`,
-    m4: `📚 Әдебиеттік оқу`,
-    pr: `👏 Мақтау мен жұлдызша!`,
-    dbtn: `✅ Дәптерге жаздым (+1 ⭐)`,
-    ph: `Сөз немесе әріп жаз (Ана, Әже, Батыр)...`,
-    lv1: `1–2 сынып`,
-    lv2: `3–4 сынып`,
-    cbtn: `✅ Тексеру`,
-    hbtn: `💡 Көмек сұрау`,
-    kvb: `🔊 Айтып беру`,
-    knxt: `Келесі сөз ➡️`,
-    kwin: `✅ Сөзді жаттадым (+1 ⭐)`,
-    rvb: `🔊 Тыңдау`,
-    rnxt: `Басқа мәтін ➡️`,
-    rwin: `✅ Мәнерлеп оқыдым (+1 ⭐)`,
-    bad: `Аз қалды! Тағы байқап көр немесе көмекті бас 💡`,
-    w: `Алақай! Сен өте ақылдысың! Қонжық пен Ханшайым қол соғады! 👏⭐`,
-    s: {
-      m1: `Математика есебін бірге шығарамыз!`,
-      m2: `Қазақша сөздерді тыңдап, бірге қайталайық!`,
-      m3: `Жоғарыға сөз жазып, дәптерге әдемі көшіріп жаз!`,
-      m4: `Мәтінді мәнерлеп оқып шық, біз тыңдаймыз!`
-    }
-  }
-};
-
-function anim() {
-  var e = document.getElementById('im');
-  e.classList.remove('jump');
-  void e.offsetWidth;
-  e.classList.add('jump');
-}
-
-function ch(x) {
-  l = x;
-  document.getElementById('ru').className = x == 'ru' ? 'lbtn act' : 'lbtn';
-  document.getElementById('kz').className = x == 'kz' ? 'lbtn act' : 'lbtn';
-  for (var k in d[x]) {
-    if (document.getElementById(k) && k != 's') {
-      document.getElementById(k).innerText = d[x][k];
-    }
-  }
-  document.getElementById('pinp').placeholder = d[x].ph;
-  gen();
-  showR();
-  anim();
-}
-
-function sub(k) {
-  document.getElementById('tx').innerText = d[l].s[k];
-  document.getElementById('mbox').style.display = (k == 'm1') ? 'block' : 'none';
-  document.getElementById('kbox').style.display = (k == 'm2') ? 'block' : 'none';
-  document.getElementById('pbox').style.display = (k == 'm3') ? 'block' : 'none';
-  document.getElementById('rbox').style.display = (k == 'm4') ? 'block' : 'none';
-  if (k == 'm1') gen();
-  if (k == 'm2') showK();
-  if (k == 'm4') showR();
-  anim();
-}
-
-function setLv(n) {
-  lv = n;
-  document.getElementById('lv1').className = n == 1 ? 'lvbtn lvact' : 'lvbtn';
-  document.getElementById('lv2').className = n == 2 ? 'lvbtn lvact' : 'lvbtn';
-  gen();
-}
-
-function gen() {
-  var a, b;
-  if (lv == 1) {
-    a = Math.floor(Math.random() * 9) + 4;
-    b = Math.floor(Math.random() * 8) + 2;
-    if (Math.random() > 0.4) {
-      ans = a + b;
-      document.getElementById('mtask').innerText = a + ' + ' + b + ' = ?';
-      htxt = l == 'ru' ? `Дополни ${a} до 10, а потом прибавь остаток!` : `${a} санын 10-ға дейін толықтыр да, қалғанын қос!`;
-    } else {
-      if (a < b) { var t = a; a = b; b = t; }
-      ans = a - b;
-      document.getElementById('mtask').innerText = a + ' − ' + b + ' = ?';
-      htxt = l == 'ru' ? `Вычитай по частям: сначала до 10, потом остальное!` : `Бөліп азайт: алдымен 10-ға дейін, сосын қалғанын!`;
-    }
-  } else {
-    if (Math.random() > 0.5) {
-      a = Math.floor(Math.random() * 7) + 3;
-      b = Math.floor(Math.random() * 8) + 2;
-      ans = a * b;
-      document.getElementById('mtask').innerText = a + ' × ' + b + ' = ?';
-      htxt = l == 'ru' ? `Сложи число ${a} само с собой ${b} раз(а)!` : `${a} санын өзіне ${b} рет қос!`;
-    } else {
-      a = Math.floor(Math.random() * 30) + 15;
-      b = Math.floor(Math.random() * 25) + 12;
-      ans = a + b;
-      document.getElementById('mtask').innerText = a + ' + ' + b + ' = ?';
-      htxt = l == 'ru' ? `Сначала сложи десятки, потом единицы!` : `Алдымен ондықтарды, сосын бірліктерді қос!`;
-    }
-  }
-  document.getElementById('minp').value = '';
-}
-
-function hint() {
-  document.getElementById('tx').innerText = '💡 ' + htxt;
-  anim();
-}
-
-function chk() {
-  var v = parseInt(document.getElementById('minp').value);
-  if (v === ans) {
-    win();
-    setTimeout(gen, 1200);
-  } else {
-    document.getElementById('tx').innerText = d[l].bad;
-    anim();
-  }
-}
-
-function showK() {
-  document.getElementById('kword').innerText = kw[ki].kz;
-  document.getElementById('ktr').innerText = kw[ki].ru;
-}
-
-function nxtK() {
-  ki = (ki + 1) % kw.length;
-  showK();
-  anim();
-}
-
-function spk() {
-  var u = new SpeechSynthesisUtterance(kw[ki].kz);
-  u.lang = 'kk-KZ';
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-  anim();
-}
-
-function showR() {
-  document.getElementById('rtext').innerText = rt[l][ri % rt[l].length];
-}
-
-function nxtR() {
-  ri++;
-  showR();
-  anim();
-}
-
-function spr() {
-  var u = new SpeechSynthesisUtterance(document.getElementById('rtext').innerText);
-  u.lang = l == 'ru' ? 'ru-RU' : 'kk-KZ';
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-  anim();
-}
-
-function win() {
-  s++;
-  document.getElementById('st').innerText = s;
-  document.getElementById('tx').innerText = d[l].w;
-  anim();
-}function sp() {
-  anim();
-  if ('speechSynthesis' in window) {
-    var u = new SpeechSynthesisUtterance(document.getElementById('tx').innerText);
-    u.lang = l == 'ru' ? 'ru-RU' : 'kk-KZ';
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-  }
-}
-                
-    
-
-    function openBotChat() {
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.openTelegramLink('https://t.me/princess_mishka_bot');
-      window.Telegram.WebApp.close();
-    } else {
-      window.open('https://t.me/princess_mishka_bot', '_blank');
-    }
-  }
-</script>
-</body>
-</html>
-
-</script>
-</body>
-</html>
+var l='ru',s=0,lv=1,ans=12,htxt='',ki=0,ri=0;
+var kw=[{kz:'Сәлем! Қалың қалай?',ru:'Привет! Как дела?'},{kz:'Рақмет! Көп рақмет!',ru:'Спасибо! Большое спасибо!'},{kz:'Мен мектепке барамын',ru:'Я иду в школу'},{kz:'Ана, Әке, Әже, Ата',ru:'Мама, Папа, Бабушка, Дедушка'},{kz:'Бүгін ауа райы тамаша!',ru:'Сегодня отличная погода!'},{kz:'Мен оқуды жақсы көремін',ru:'Я люблю учиться'}];
+var rt={ru:['У Лукоморья дуб зелёный; златая цепь на дубе том: и днём и ночью кот учёный всё ходит по цепи кругом...','Белая берёза под моим окном принакрылась снегом, точно серебром.','Скороговорка: От топота копыт пыль по полю летит! (Повтори 3 раза быстро и чётко!)'],kz:['Отан — оттан да ыстық, туған жер — тұғырың. (Абай атамыздың өсиеті)','Ақ қар жауды далаға, қыс келді ғой балаға. Шаңғы теуіп ойнаймыз, қызыққа еш тоймаймыз!','Жаңылтпаш: Ара, ара, аралар, орман бойын аралар. (3 рет тез әрі анық айтып көр!)']};
+var d={ru:{tx:'Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇',vb:'🔊 Послушать',m1:'🔢 Математика',m2:'🇰🇿 Казахский',m3:'✍️ Прописи',m4:'📚 Чтение',pr:'👏 Похвала и звёздочка!',dbtn:'✅ Написал(а) в тетради (+1 ⭐)',ph:'Введи слово или букву (Ана, Әже, Мама)...',lv1:'1–2 класс',lv2:'3–4 класс',cbtn:'✅ Проверить',hbtn:'💡 Подсказка героев',kvb:'🔊 Произнести',knxt:'Следующее ➡️',kwin:'✅ Выучил(а) слово (+1 ⭐)',rvb:'🔊 Послушать',rnxt:'Другой текст ➡️',rwin:'✅ Прочитал(а) вслух (+1 ⭐)',bad:'Почти! Попробуй ещё раз или нажми подсказку 💡',w:'Ура! Ты молодец! Принцесса и Мишка аплодируют! 👏⭐',s:{m1:'Решим задачку по математике вместе!',m2:'Послушай фразу на казахском и повтори её вслух!',m3:'Напиши слово сверху и красиво перепиши его в тетрадь!',m4:'Прочитай текст выразительно, а мы послушаем!'}},kz:{tx:'Сәлем! Біз Ханшайым, Қонжық және Батырмыз! Сабағыңа анаңдай көмектесеміз! Пәнді таңда 👇',vb:'🔊 Тыңдау',m1:'🔢 Математика',m2:'🇰🇿 Қазақ тілі',m3:'✍️ Көркем жазу',m4:'📚 Әдебиеттік оқу',pr:'👏 Мақтау мен жұлдызша!',dbtn:'✅ Дәптерге жаздым (+1 ⭐)',ph:'Сөз немесе әріп жаз (Ана, Әже, Батыр)...',lv1:'1–2 сынып',lv2:'3–4 сынып',cbtn:'✅ Тексеру',hbtn:'💡 Көмек сұрау',kvb:'🔊 Айтып беру',knxt:'Келесі сөз ➡️',kwin:'✅ Сөзді жаттадым (+1 ⭐)',rvb:'🔊 Тыңдау',rnxt:'Басқа мәтін ➡️',rwin:'✅ Мәнерлеп оқыдым (+1 ⭐)',bad:'Аз қалды! Тағы байқап көр немесе көмекті бас 💡',w:'Алақай! Сен өте ақылдысың! Қонжық пен Ханшайым қол соғады! 👏⭐',s:{m1:'Математика есебін бірге шығарамыз!',m2:'Қазақша сөздерді тыңдап, бірге қайталайық!',m3:'Жоғарыға сөз жазып, дәптерге әдемі көшіріп жаз!',m4:'Мәтінді мәнерлеп оқып шық, біз тыңдаймыз!'}}};
+function anim(){var e=document.getElementById('im');e.classList.remove('jump');void e.offsetWidth;e.classList.add('jump')}
