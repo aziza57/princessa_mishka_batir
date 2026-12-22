@@ -1,24 +1,29 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<script src="https://telegram.org"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Принцесса, Мишка и Батыр</title>
 <style>
-body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:center;color:#333}
+body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:center;color:#333;overflow-x:hidden}
 .top{display:flex;justify-content:space-between;max-width:400px;margin:0 auto 12px;padding-right:35px}
-.star{background:#FFF59D;padding:6px 14px;border-radius:20px;font-weight:bold;border:2px solid #FBC02D}
+.star{background:#FFF59D;padding:6px 14px;border-radius:20px;font-weight:bold;border:2px solid #FBC02D;transition:transform 0.3s}
 .langs{background:#fff;border-radius:20px;padding:3px;box-shadow:0 2px 5px #0002}
 .lbtn{border:none;background:none;padding:8px 14px;border-radius:16px;font-weight:bold;font-size:15px}
 .act{background:#FF7043;color:#fff}
-.box{background:#fff;border-radius:22px;padding:14px;max-width:400px;margin:0 auto 14px;box-shadow:0 4px 12px #0001}
+.box{background:#fff;border-radius:22px;padding:14px;max-width:400px;margin:0 auto 14px;box-shadow:0 4px 12px #0001;position:relative}
 .stage{position:relative;width:100%;height:190px;border-radius:16px;overflow:hidden;margin-bottom:10px;background:#FFF3E0;border:2px solid #FFE082;animation:b 2.5s infinite}
 .stage img{width:100%;height:100%;object-fit:cover}
 .stage video{display:none;width:100%;height:100%;object-fit:contain;transform:scale(1.16);transform-origin:top center;pointer-events:none}
 @keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.jump{animation:j 0.6s ease 2!important}
-@keyframes j{0%,100%{transform:scale(1)}50%{transform:scale(1.04) rotate(1.5deg)}}
+.jump{animation:j 0.55s ease 3!important;box-shadow:0 0 22px #FFD54F!important;border-color:#FFB300!important}
+@keyframes j{0%,100%{transform:scale(1) rotate(0deg)}30%{transform:scale(1.06) rotate(-2deg)}70%{transform:scale(1.06) rotate(2deg)}}
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:10;display:flex;align-items:center;justify-content:center}
+.wow-badge{background:linear-gradient(135deg,#FF7043,#FFB300);color:#fff;font-size:22px;font-weight:900;padding:8px 18px;border-radius:24px;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,0.25);animation:popBadge 1.8s ease forwards}
+@keyframes popBadge{0%{transform:scale(0.2);opacity:0}20%{transform:scale(1.15);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(0.8) translateY(-20px);opacity:0}}
+.sticker{position:absolute;font-size:36px;animation:flyUp 1.8s ease-out forwards}
+@keyframes flyUp{0%{transform:translateY(40px) scale(0.4) rotate(-15deg);opacity:0}25%{opacity:1}100%{transform:translateY(-90px) scale(1.25) rotate(15deg);opacity:0}}
 .msg{background:#F1F8E9;border:2px solid #AED581;border-radius:16px;padding:12px;font-size:16px;color:#2E7D32;margin-bottom:10px}
 .vbtn{background:#29B6F6;color:#fff;border:none;padding:8px 16px;border-radius:14px;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:0 auto}
@@ -43,11 +48,12 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
 </style>
 </head>
 <body>
-<div class="top"><div class="star">⭐ <span id="st">0</span></div><div class="langs"><button class="lbtn act" id="ru" onclick="ch('ru')">РУС</button><button class="lbtn" id="kz" onclick="ch('kz')">ҚАЗ</button></div></div>
+<div class="top"><div class="star" id="star-box">⭐ <span id="st">0</span></div><div class="langs"><button class="lbtn act" id="ru" onclick="ch('ru')">РУС</button><button class="lbtn" id="kz" onclick="ch('kz')">ҚАЗ</button></div></div>
 <div class="box">
 <div class="stage" id="im">
 <img src="characters_640x360.jpg" id="hero-img">
 <video id="hero-vid" autoplay loop muted playsinline></video>
+<div class="fx-layer" id="fx"></div>
 </div>
 <div class="msg" id="tx">Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇</div>
 <button class="vbtn" id="vb" onclick="sp()">🔊 Послушать</button>
@@ -58,7 +64,67 @@ body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:
 <div class="rbox" id="rbox"><div class="rtext" id="rtext"></div><div class="mrow"><button class="cbtn" style="background:#29B6F6" id="rvb" onclick="spr()">🔊 Послушать</button><button class="cbtn" id="rnxt" onclick="nxtR()">Другой текст ➡️</button></div><button class="dbtn" id="rwin" onclick="win()">✅ Прочитал(а) вслух (+1 ⭐)</button></div>
 <div class="grid"><button class="card" id="m1" onclick="sub('m1')">🔢 Математика</button><button class="card" id="m2" onclick="sub('m2')">🇰🇿 Казахский</button><button class="card" id="m3" onclick="sub('m3')">✍️ Прописи</button><button class="card" id="m4" onclick="sub('m4')">📚 Чтение</button><button class="card full" id="pr" onclick="win()">👏 Похвала и звёздочка!</button><button class="card full" id="btn-bot-chat" onclick="openBotChat()" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;margin-top:10px">📸 Проверить фото / 🎤 Голос</button></div>
 <script>
-var l='ru',s=0,lv=1,ans=12,htxt='',ki=0,ri=0;
+var l='ru',s=0,lv=1,ans=12,htxt='',ki=0,ri=0,curHero='princess',lastAudio='';
+var aud=new Audio(),sfx=new Audio();
+var wowSfx='A_short,_sharp_wow_s_%234-1797926705395.mp3';
+
+var snd={
+  princess:{
+    ru:{
+      hello:'ElevenLabs_2026-12-22T04_01_20_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      great:'ElevenLabs_2026-12-22T04_08_47_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      try_again:'ElevenLabs_2026-12-22T04_09_44_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      check:'ElevenLabs_2026-12-22T04_11_33_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      bye:'ElevenLabs_2026-12-22T04_12_21_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      wow:'ElevenLabs_2026-12-22T07_47_16_Geet - Talkative girl next door_pvc_s50_sim75_v4.mp3'
+    },
+    kz:{
+      hello:'ElevenLabs_2026-12-22T04_13_37_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      great:'ElevenLabs_2026-12-22T04_15_21_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      try_again:'ElevenLabs_2026-12-22T04_16_31_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      check:'ElevenLabs_2026-12-22T04_17_49_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      bye:'ElevenLabs_2026-12-22T04_18_35_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
+      wow:'ElevenLabs_2026-12-22T07_47_56_Geet - Talkative girl next door_pvc_s50_sim75_v4.mp3'
+    }
+  },
+  batyr:{
+    ru:{
+      hello:'ElevenLabs_2026-12-22T04_34_46_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      great:'ElevenLabs_2026-12-22T04_38_59_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      try_again:'ElevenLabs_2026-12-22T04_39_50_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      check:'ElevenLabs_2026-12-22T04_59_14_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      bye:'ElevenLabs_2026-12-22T05_00_16_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      wow:'ElevenLabs_2026-12-22T07_43_52_Countdown Casey - Radio DJ_pvc_s50_sim75_v4.mp3'
+    },
+    kz:{
+      hello:'ElevenLabs_2026-12-22T05_03_24_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+            great:'ElevenLabs_2026-12-22T05_04_11_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      try_again:'ElevenLabs_2026-12-22T05_04_57_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      check:'ElevenLabs_2026-12-22T05_06_23_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      bye:'ElevenLabs_2026-12-22T05_07_19_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
+      wow:'ElevenLabs_2026-12-22T07_44_35_Countdown Casey - Radio DJ_pvc_s50_sim75_v4.mp3'
+    }
+  },
+  mishka:{
+    ru:{
+      hello:'ElevenLabs_2026-12-22T05_18_18_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      great:'ElevenLabs_2026-12-22T05_19_45_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      try_again:'ElevenLabs_2026-12-22T05_20_35_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      check:'ElevenLabs_2026-12-22T05_21_29_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      bye:'ElevenLabs_2026-12-22T05_25_11_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      wow:'ElevenLabs_2026-12-22T07_40_17_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3'
+    },
+    kz:{
+      hello:'ElevenLabs_2026-12-22T05_28_45_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      great:'ElevenLabs_2026-12-22T05_29_40_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      try_again:'ElevenLabs_2026-12-22T05_30_30_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      check:'ElevenLabs_2026-12-22T05_31_32_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      bye:'ElevenLabs_2026-12-22T05_32_23_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
+      wow:'ElevenLabs_2026-12-22T07_41_02_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3'
+    }
+  }
+};
+
 var vids={
   m1:'kling_20261221_VIDEO_Cute_3D_ca_5222_0.mp4',
   m2:'kling_20261221_VIDEO_Cute_3D_ca_5222_0.mp4',
@@ -94,7 +160,8 @@ var d={
     cbtn:'✅ Проверить',hbtn:'💡 Подсказка героев',kvb:'🔊 Произнести',knxt:'Следующее ➡️',
     kwin:'✅ Выучил(а) слово (+1 ⭐)',rvb:'🔊 Послушать',rnxt:'Другой текст ➡️',
     rwin:'✅ Прочитал(а) вслух (+1 ⭐)',bad:'Почти! Попробуй ещё раз или нажми подсказку 💡',
-    w:'Ура! Ты молодец! Принцесса, Мишка и Батыр аплодируют! 👏⭐',
+    w:'Вау! Супер! Принцесса, Мишка и Батыр хлопают и подмигивают! 👏😉⭐',
+    wowText:'👏 Вау! Супер! 😉',
     s:{m1:'Батыр поможет решить задачку по математике!',m2:'Батыр научит тебя красивым фразам на казахском!',m3:'Принцесса покажет, как аккуратно написать в тетради!',m4:'Мишка послушает, как выразительно ты читаешь!'}
   },
   kz:{
@@ -105,10 +172,43 @@ var d={
     cbtn:'✅ Тексеру',hbtn:'💡 Көмек сұрау',kvb:'🔊 Айтып беру',knxt:'Келесі сөз ➡️',
     kwin:'✅ Сөзді жаттадым (+1 ⭐)',rvb:'🔊 Тыңдау',rnxt:'Басқа мәтін ➡️',
     rwin:'✅ Мәнерлеп оқыдым (+1 ⭐)',bad:'Аз қалды! Тағы байқап көр немесе көмекті бас 💡',
-    w:'Алақай! Сен өте ақылдысың! Ханшайым, Қонжық және Батыр қол соғады! 👏⭐',
+    w:'Уау! Керемет! Ханшайым, Қонжық және Батыр қол соғып, көз қысады! 👏😉⭐',
+    wowText:'👏 Уау! Керемет! 😉',
     s:{m1:'Батыр математика есебін бірге шығаруға көмектеседі!',m2:'Батырмен бірге қазақша сөздерді қайталайық!',m3:'Ханшайым дәптерге әдемі жазуды үйретеді!',m4:'Қонжық мәтінді мәнерлеп оқығаныңды тыңдайды!'}
   }
 };
+
+function playVoice(hero,type){
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  var h=hero||curHero||'princess';
+  var file=(snd[h]&&snd[h][l]&&snd[h][l][type])?snd[h][l][type]:snd.princess[l].hello;
+  lastAudio=file;
+  aud.pause();
+  aud.currentTime=0;
+  aud.src=file;
+  aud.play().catch(function(){});
+}
+
+function celebrateFX(){
+  var fx=document.getElementById('fx');
+  fx.innerHTML='<div class="wow-badge">'+d[l].wowText+'</div>';
+  var icons=['👏','😉','✨','🌟','👏','😉'];
+  for(var i=0;i<icons.length;i++){
+    var el=document.createElement('div');
+    el.className='sticker';
+    el.innerText=icons[i];
+    el.style.left=(12+i*14)+'%';
+    el.style.bottom='15px';
+    el.style.animationDelay=(i*0.12)+'s';
+    fx.appendChild(el);
+  }
+  sfx.pause();
+  sfx.currentTime=0;
+  sfx.src=wowSfx;
+  sfx.play().catch(function(){});
+  setTimeout(function(){fx.innerHTML='';},1900);
+}
+
 function showHero(k){
   var img=document.getElementById('hero-img');
   var vid=document.getElementById('hero-vid');
@@ -134,10 +234,12 @@ function ch(x){
   document.getElementById('ru').className=x=='ru'?'lbtn act':'lbtn';
   document.getElementById('kz').className=x=='kz'?'lbtn act':'lbtn';
   for(var k in d[x]){
-    if(document.getElementById(k)&&k!='s'){document.getElementById(k).innerText=d[x][k]}
+    if(document.getElementById(k)&&k!='s'&&k!='wowText'){document.getElementById(k).innerText=d[x][k]}
   }
   document.getElementById('pinp').placeholder=d[x].ph;
+  curHero='princess';
   showHero(null);gen();showR();anim();
+  playVoice('princess','hello');
 }
 function sub(k){
   document.getElementById('tx').innerText=d[l].s[k];
@@ -145,11 +247,15 @@ function sub(k){
   document.getElementById('kbox').style.display=k=='m2'?'block':'none';
   document.getElementById('pbox').style.display=k=='m3'?'block':'none';
   document.getElementById('rbox').style.display=k=='m4'?'block':'none';
+  if(k=='m1'||k=='m2') curHero='batyr';
+  else if(k=='m3') curHero='princess';
+  else if(k=='m4') curHero='mishka';
   showHero(k);
   if(k=='m1')gen();
   if(k=='m2')showK();
   if(k=='m4')showR();
   anim();
+  playVoice(curHero,'hello');
 }
 function setLv(n){
   lv=n;
@@ -189,11 +295,19 @@ function gen(){
   }
   document.getElementById('minp').value='';
 }
-function hint(){document.getElementById('tx').innerText='💡 '+htxt;anim()}
+function hint(){
+  document.getElementById('tx').innerText='💡 '+htxt;
+  anim();
+  playVoice(curHero,'check');
+}
 function chk(){
   var v=parseInt(document.getElementById('minp').value);
-  if(v===ans){win();setTimeout(gen,1200)}
-  else{document.getElementById('tx').innerText=d[l].bad;anim()}
+  if(v===ans){win();setTimeout(gen,1400)}
+  else{
+    document.getElementById('tx').innerText=d[l].bad;
+    anim();
+    playVoice(curHero,'try_again');
+  }
 }
 function showK(){
   document.getElementById('kword').innerText=kw[ki].kz;
@@ -201,34 +315,33 @@ function showK(){
 }
 function nxtK(){ki=(ki+1)%kw.length;showK();anim()}
 function spk(){
+  aud.pause();
   var u=new SpeechSynthesisUtterance(kw[ki].kz);
   u.lang='kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u);anim();
 }
 function showR(){document.getElementById('rtext').innerText=rt[l][ri%rt[l].length]}
 function nxtR(){ri++;showR();anim()}
 function spr(){
+  aud.pause();
   var u=new SpeechSynthesisUtterance(document.getElementById('rtext').innerText);
   u.lang=l=='ru'?'ru-RU':'kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u);anim();
 }
 function win(){
-  s++;document.getElementById('st').innerText=s;document.getElementById('tx').innerText=d[l].w;showHero(null);anim();
+  s++;
+  document.getElementById('st').innerText=s;
+  document.getElementById('tx').innerText=d[l].w;
+  anim();
+  celebrateFX();
+  playVoice(curHero,'wow');
 }
 function sp(){
   anim();
-  if('speechSynthesis'in window){
-    var u=new SpeechSynthesisUtterance(document.getElementById('tx').innerText);
-    u.lang=l=='ru'?'ru-RU':'kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u);
-  }
-}
-function openBotChat(){
-  var url='https://t.me/princess_mishka_bot';
-  if(window.Telegram&&window.Telegram.WebApp){
-    window.Telegram.WebApp.openTelegramLink(url);
-    window.Telegram.WebApp.close();
+  if(lastAudio){
+    aud.pause();
+    aud.currentTime=0;
+    aud.src=lastAudio;
+    aud.play().catch(function(){});
   }else{
-    window.open(url,'_blank');
+    playVoice('princess','hello');
   }
 }
-</script>
-</body>
-</html>
