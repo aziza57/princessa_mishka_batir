@@ -345,15 +345,17 @@ function sp(){
     playVoice('princess','hello');
   }
 }
-function goBot(){
-  var tg = window.Telegram && window.Telegram.WebApp;
-  var url = 'https://t.me/princess_mishka_bot';
-  if(tg && tg.openTelegramLink){
-    tg.openTelegramLink(url);
-  }else{
-    window.open(url, '_blank');
-  }
+function openBotChat(){
+var tg = window.Telegram && window.Telegram.WebApp;
+var url = 'https://t.me/princess_mishka_bot';
+if(tg){
+  if(tg.openTelegramLink) tg.openTelegramLink(url);
+  if(tg.close) setTimeout(function(){ tg.close(); }, 150);
+} else {
+  window.open(url, '_blank');
+}
 }
 </script>
 </body>
 </html>
+
