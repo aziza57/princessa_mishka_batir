@@ -276,5 +276,59 @@ function onCam(inp){if(!inp.files[0])return;var im=document.getElementById('cpre
 function onMic(){var st=document.getElementById('mstat'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){st.innerText='🎤 Слушаю... Скажи ответ!';setTimeout(win,1500);return;}var r=new SR();r.lang=l=='ru'?'ru-RU':'kk-KZ';st.innerText='🔴 Говори...';r.onresult=function(e){st.innerText='🗣 «'+e.results[0][0].transcript+'»';win();};r.start();}
 
 var tQ=[
-  {ru:'Детали конструктора или фломастеры?',kz:'Құрастырғыш па, әлде фломастер ме?',o:[{t:'logic',ru:'Конструктор',kz:'Құрастырғыш'},{t:'creative',ru:'Фломастеры',kz:'Фломастерлер'}]},
-  {ru:'Что интереснее в сказке?',kz:'Ертегіде не қызығырақ?',o:[{t:'logic',ru:'Загадки и логика',kz:'Жұмбақтар'},{t:'creative',ru:'Герои и эмоции',kz:'Кейіпкерлер'}]},
+ {ru:'Детали конструктора или фломастеры?',kz:'Конструктор бөлшектері ме, әлде фломастерлер ме?',o:[{ru:'Конструктор и схемы',kz:'Конструктор мен сызбалар',t:'logic'},{ru:'Рисование и лепка',kz:'Сурет салу мен мүсіндеу',t:'art'}]},
+ {ru:'Что интереснее в сказке?',kz:'Ертегіде не қызығырақ?',o:[{ru:'Придумывать свой финал',kz:'Өз соңын ойлап табу',t:'speech'},{ru:'Считать героев и предметы',kz:'Кейіпкерлер мен заттарды санау',t:'logic'}]},
+ {ru:'Любимая игра на прогулке?',kz:'Серуендегі сүйікті ойыны?',o:[{ru:'Бег, мяч и эстафеты',kz:'Жүгіру, доп және эстафета',t:'sport'},{ru:'Наблюдать за природой',kz:'Табиғатты бақылау',t:'nature'}]},
+ {ru:'Как реагирует на музыку?',kz:'Музыкаға қалай әсер етеді?',o:[{ru:'Сразу танцует и поёт',kz:'Бірден билеп, ән айтады',t:'music'},{ru:'Разбирает, как устроен звук',kz:'Дыбыстың қалай шығатынын зерттейді',t:'logic'}]},
+ {ru:'Что делает с новой игрушкой?',kz:'Жаңа ойыншықты не істейді?',o:[{ru:'Проверяет, как она работает',kz:'Қалай жұмыс істейтінін тексереді',t:'logic'},{ru:'Придумывает ей характер и роль',kz:'Оған мінез бен рөл ойлап табады',t:'speech'}]},
+ {ru:'В компании детей он(а) чаще...',kz:'Балалар ортасында ол көбінесе...',o:[{ru:'Организует общую игру',kz:'Ортақ ойын ұйымдастырады',t:'leader'},{ru:'Помогает и мирит других',kz:'Басқаларға көмектесіп, татуластырады',t:'empathy'}]},
+ {ru:'Что легче запоминает?',kz:'Нені оңай есте сақтайды?',o:[{ru:'Стихи, песни и диалоги',kz:'Өлеңдер, әндер мен диалогтарды',t:'speech'},{ru:'Цифры, маршруты и правила',kz:'Сандар, бағыттар мен ережелерді',t:'logic'}]},
+ {ru:'Если что-то не получается...',kz:'Егер бірдеңе шықпаса...',o:[{ru:'Пробует другой способ сам(а)',kz:'Өзі басқа әдісті байқап көреді',t:'logic'},{ru:'Зовёт вместе обсудить',kz:'Бірге талқылауға шақырады',t:'empathy'}]},
+ {ru:'Какое задание выберет первым?',kz:'Қай тапсырманы бірінші таңдайды?',o:[{ru:'Загадку или лабиринт',kz:'Жұмбақ немесе лабиринтті',t:'logic'},{ru:'Раскраску или поделку',kz:'Бояу немесе қолөнерді',t:'art'}]}
+];
+var qi=0,sc={};
+function goAuth(byCode){
+ var nm=(document.getElementById('cname').value||'').trim()||(typeof l!=='undefined'&&l==='kz'?'Балақай':'Малыш');
+ var cd=(document.getElementById('ccode').value||'').trim().toUpperCase();
+ if(byCode&&!cd){alert(typeof l!=='undefined'&&l==='kz'?'Кіру кодын енгізіңіз (мысалы, TEST3)':'Введите код доступа (например, TEST3)');return;}
+ try{localStorage.setItem('um_user',JSON.stringify({name:nm,code:byCode?cd:'TRIAL3',ts:Date.now()}));}catch(e){}
+ clsM('auth-m');
+}
+function clsM(id){var el=document.getElementById(id);if(el)el.classList.remove('open');}
+function openFiz(){var el=document.getElementById('fiz-m');if(el)el.classList.add('open');}
+function openTal(){qi=0;sc={};renderTal();var el=document.getElementById('tal-m');if(el)el.classList.add('open');}
+function renderTal(){
+ var lang=(typeof l!=='undefined')?l:'ru';
+ var st=document.getElementById('tstep'),tq=document.getElementById('tq'),op=document.getElementById('topts');
+ if(qi>=tQ.length){
+  var best=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a];})[0]||'logic';
+  var res={
+   logic:{ru:'Инженерно-логический талант! Ребёнку легко даются математика, алгоритмы и конструирование.',kz:'Инженерлік-логикалық талант! Балаға математика, алгоритмдер және құрастыру оңай беріледі.'},
+   speech:{ru:'Гуманитарно-речевой талант! Сильная память на слова, языки и творческое мышление.',kz:'Гуманитарлық-тілдік талант! Сөздер мен тілдерге жады мықты, шығармашылық ойлауы дамыған.'},
+   art:{ru:'Художественно-образный талант! Развито воображение, чувство цвета и формы.',kz:'Көркемдік-бейнелі талант! Қиялы, түс пен пішінді сезінуі жақсы дамыған.'},
+   sport:{ru:'Кинестетический талант! Ребёнок лучше всего учится через движение и активные игры.',kz:'Кинестетикалық талант! Бала қозғалыс пен белсенді ойындар арқылы жақсы үйренеді.'},
+   music:{ru:'Музыкально-ритмический талант! Отличный слух, чувство ритма и эмоциональность.',kz:'Музыкалық-ырғақтық талант! Есту қабілеті, ырғақ сезімі өте жақсы.'},
+   nature:{ru:'Исследовательский талант! Любознательность и внимание к деталям окружающего мира.',kz:'Зерттеушілік талант! Қоршаған ортаның бөлшектеріне зейіні мен қызығушылығы жоғары.'},
+   leader:{ru:'Лидерский талант! Умение вести за собой и организовывать совместные задачи.',kz:'Көшбасшылық талант! Өз соңынан ерте білу және ортақ істерді ұйымдастыру қабілеті.'},
+   empathy:{ru:'Коммуникативный талант! Высокий эмоциональный интеллект и умение работать в команде.',kz:'Коммуникативтік талант! Эмоционалды интеллекті жоғары және топпен жұмыс істей алады.'}
+  };
+  st.textContent=lang==='kz'?'Нәтиже дайын!':'Результат готов!';
+  tq.textContent=(res[best]||res.logic)[lang];
+  op.innerHTML='';
+  return;
+ }
+ st.textContent=(lang==='kz'?'Сұрақ ':'Вопрос ')+(qi+1)+' / '+tQ.length;
+ tq.textContent=tQ[qi][lang];
+ op.innerHTML='';
+ tQ[qi].o.forEach(function(item){
+  var b=document.createElement('button');
+  b.className='qopt';
+  b.textContent=item[lang];
+  b.onclick=function(){sc[item.t]=(sc[item.t]||0)+1;qi++;renderTal();};
+  op.appendChild(b);
+ });
+}
+(function(){try{if(localStorage.getItem('um_user'))clsM('auth-m');}catch(e){}})();
+</script>
+</body>
+</html>
