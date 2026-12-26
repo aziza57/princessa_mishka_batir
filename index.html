@@ -1,361 +1,280 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Принцесса, Мишка и Батыр</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Умняш / Зерек</title>
 <style>
-body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:16px;text-align:center;color:#333;overflow-x:hidden}
-.top{display:flex;justify-content:space-between;max-width:400px;margin:0 auto 12px;padding-right:35px}
-.star{background:#FFF59D;padding:6px 14px;border-radius:20px;font-weight:bold;border:2px solid #FBC02D;transition:transform 0.3s}
-.langs{background:#fff;border-radius:20px;padding:3px;box-shadow:0 2px 5px #0002}
-.lbtn{border:none;background:none;padding:8px 14px;border-radius:16px;font-weight:bold;font-size:15px}
+body{font-family:sans-serif;background:#FFF8E1;margin:0;padding:12px 14px 28px;text-align:center;color:#333;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:420px;margin:0 auto 10px;gap:4px}
+.brand{font-size:19px;font-weight:900;color:#FF7043}
+.top-r{display:flex;align-items:center;gap:5px}
+.star,.tbtn{background:#FFF59D;padding:5px 9px;border-radius:16px;font-weight:bold;font-size:13px;border:2px solid #FBC02D;cursor:pointer}
+.tbtn{background:#E1F5FE;border-color:#29B6F6;color:#0277BD}
+.langs{background:#fff;border-radius:16px;padding:2px;box-shadow:0 2px 5px #0002;display:flex}
+.lbtn{border:none;background:none;padding:5px 9px;border-radius:13px;font-weight:bold;font-size:12px;cursor:pointer}
 .act{background:#FF7043;color:#fff}
-.box{background:#fff;border-radius:22px;padding:14px;max-width:400px;margin:0 auto 14px;box-shadow:0 4px 12px #0001;position:relative}
-.stage{position:relative;width:100%;height:190px;border-radius:16px;overflow:hidden;margin-bottom:10px;background:#FFF3E0;border:2px solid #FFE082;animation:b 2.5s infinite}
+.box{background:#fff;border-radius:20px;padding:12px;max-width:420px;margin:0 auto 12px;box-shadow:0 4px 12px #0001;position:relative}
+.stage{position:relative;width:100%;height:180px;border-radius:15px;overflow:hidden;margin-bottom:8px;background:#FFF3E0;border:2px solid #FFE082;animation:b 2.5s infinite}
 .stage img{width:100%;height:100%;object-fit:cover}
 .stage video{display:none;width:100%;height:100%;object-fit:contain;transform:scale(1.16);transform-origin:top center;pointer-events:none}
 @keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.jump{animation:j 0.55s ease 3!important;box-shadow:0 0 22px #FFD54F!important;border-color:#FFB300!important}
-@keyframes j{0%,100%{transform:scale(1) rotate(0deg)}30%{transform:scale(1.06) rotate(-2deg)}70%{transform:scale(1.06) rotate(2deg)}}
-.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:10;display:flex;align-items:center;justify-content:center}
-.wow-badge{background:linear-gradient(135deg,#FF7043,#FFB300);color:#fff;font-size:22px;font-weight:900;padding:8px 18px;border-radius:24px;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,0.25);animation:popBadge 1.8s ease forwards}
-@keyframes popBadge{0%{transform:scale(0.2);opacity:0}20%{transform:scale(1.15);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(0.8) translateY(-20px);opacity:0}}
-.sticker{position:absolute;font-size:36px;animation:flyUp 1.8s ease-out forwards}
-@keyframes flyUp{0%{transform:translateY(40px) scale(0.4) rotate(-15deg);opacity:0}25%{opacity:1}100%{transform:translateY(-90px) scale(1.25) rotate(15deg);opacity:0}}
-.msg{background:#F1F8E9;border:2px solid #AED581;border-radius:16px;padding:12px;font-size:16px;color:#2E7D32;margin-bottom:10px}
-.vbtn{background:#29B6F6;color:#fff;border:none;padding:8px 16px;border-radius:14px;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:0 auto}
-.card{background:#fff;border:none;border-radius:18px;padding:16px 8px;font-weight:bold;font-size:15px;box-shadow:0 3px 8px #0001}
-.full{grid-column:span 2;background:#FF7043;color:#fff;font-size:16px}
-.pbox,.mbox,.kbox,.rbox{display:none;background:#fff;border-radius:22px;padding:14px;max-width:400px;margin:0 auto 14px;box-shadow:0 4px 12px #0001;text-align:left}
-.pinp{width:100%;padding:12px;font-size:16px;border:2px solid #29B6F6;border-radius:14px;box-sizing:border-box;margin-bottom:10px}
-.sheet{min-height:140px;padding:8px 14px;border:1px solid #B3E5FC;border-radius:12px;background-color:#FDFDFD;background-image:repeating-linear-gradient(transparent,transparent 39px,#81D4FA 40px),repeating-linear-gradient(115deg,transparent,transparent 28px,rgba(129,212,250,0.35) 29px);font-family:'Caveat',cursive;font-size:38px;line-height:40px;color:#1A237E;word-break:break-word}
-.dbtn{width:100%;margin-top:10px;padding:12px;background:#66BB6A;border:none;border-radius:14px;font-size:15px;font-weight:bold;color:#fff}
-.task{font-size:32px;font-weight:bold;text-align:center;color:#1A237E;background:#E3F2FD;padding:14px;border-radius:14px;margin-bottom:10px}
-.mrow{display:flex;gap:8px;margin-bottom:10px}
-.minp{width:50%;padding:12px;font-size:22px;text-align:center;border:2px solid #29B6F6;border-radius:14px;font-weight:bold}
-.cbtn{width:50%;background:#66BB6A;color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:bold}
-.hbtn{width:100%;background:#FFE082;color:#5D4037;border:none;padding:10px;border-radius:12px;font-weight:bold;font-size:14px}
-.lvl{display:flex;gap:8px;margin-bottom:10px}
-.lvbtn{flex:1;padding:8px;border:2px solid #B3E5FC;background:#fff;border-radius:12px;font-weight:bold;font-size:13px}
+.jump{animation:j 0.55s ease 3!important;box-shadow:0 0 20px #FFD54F!important;border-color:#FFB300!important}
+@keyframes j{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.fx-layer{position:absolute;inset:0;pointer-events:none;z-index:10;display:flex;align-items:center;justify-content:center}
+.wow-badge{background:linear-gradient(135deg,#FF7043,#FFB300);color:#fff;font-size:19px;font-weight:900;padding:7px 15px;border-radius:20px;border:2px solid #fff}
+.msg{background:#F1F8E9;border:2px solid #AED581;border-radius:14px;padding:10px;font-size:14px;color:#2E7D32;margin-bottom:8px;line-height:1.35}
+.vbtn{background:#29B6F6;color:#fff;border:none;padding:7px 14px;border-radius:12px;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:0 auto}
+.card{background:#fff;border:none;border-radius:16px;padding:13px 6px;font-weight:bold;font-size:14px;box-shadow:0 3px 8px #0001;cursor:pointer}
+.full{grid-column:span 2;background:#FF7043;color:#fff;font-size:14px}
+.bcard{grid-column:span 2;background:linear-gradient(135deg,#AB47BC,#7E57C2);color:#fff;font-size:14px}
+.mbox{display:none;background:#fff;border-radius:20px;padding:12px;max-width:420px;margin:0 auto 12px;box-shadow:0 4px 12px #0001;text-align:left}
+.pinp{width:100%;padding:10px;font-size:15px;border:2px solid #29B6F6;border-radius:12px;box-sizing:border-box;margin-bottom:8px}
+.sheet{min-height:120px;padding:8px 12px;border:1px solid #B3E5FC;border-radius:12px;background:#FDFDFD;background-image:repeating-linear-gradient(transparent,transparent 39px,#81D4FA 40px),repeating-linear-gradient(115deg,transparent,transparent 28px,rgba(129,212,250,0.35) 29px);font-family:'Caveat',cursive;font-size:34px;line-height:40px;color:#1A237E;word-break:break-word}
+.dbtn{width:100%;margin-top:8px;padding:11px;background:#66BB6A;border:none;border-radius:12px;font-size:14px;font-weight:bold;color:#fff;cursor:pointer}
+.task{font-size:21px;font-weight:bold;text-align:center;color:#1A237E;background:#E3F2FD;padding:10px;border-radius:12px;margin-bottom:8px}
+.slot{min-height:42px;background:#F5F5F5;border:2px dashed #90CAF9;border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;font-size:18px;font-weight:bold;color:#1565C0}
+.pool{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:8px}
+.tile{background:#FFF8E1;border:2px solid #FFB300;border-radius:9px;padding:7px 11px;font-weight:bold;font-size:15px;cursor:pointer}
+.mrow{display:flex;gap:7px;margin-bottom:8px}
+.minp{width:50%;padding:10px;font-size:19px;text-align:center;border:2px solid #29B6F6;border-radius:12px;font-weight:bold}
+.cbtn{width:50%;background:#66BB6A;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;padding:9px}
+.hbtn{width:100%;background:#FFE082;color:#5D4037;border:none;padding:9px;border-radius:11px;font-weight:bold;font-size:13px;cursor:pointer}
+.lvl{display:flex;gap:5px;margin-bottom:8px}
+.lvbtn{flex:1;padding:7px;border:2px solid #B3E5FC;background:#fff;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer}
 .lvact{background:#29B6F6;color:#fff;border-color:#29B6F6}
-.kcard{background:#FFF3E0;border:2px solid #FFB74D;border-radius:16px;padding:16px;text-align:center;margin-bottom:10px}
-.kword{font-size:28px;font-weight:bold;color:#E65100;margin-bottom:4px}
-.ktr{font-size:18px;color:#5D4037}
-.rtext{background:#F3E5F5;border:2px solid #CE93D8;border-radius:16px;padding:14px;font-size:17px;line-height:1.45;color:#4A148C;margin-bottom:10px}
+.rtext{background:#F3E5F5;border:2px solid #CE93D8;border-radius:14px;padding:11px;font-size:15px;line-height:1.4;color:#4A148C;margin-bottom:8px}
+.rword{display:inline-block;padding:4px 7px;margin:2px;border-radius:7px;background:#FFF3E0;border:1px solid #FFB74D;cursor:pointer;font-size:16px;font-weight:bold}
+.rfixed{background:#FFEBEE;border-color:#EF5350;color:#C62828}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:999;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.mcard{background:#fff;border-radius:20px;padding:16px;max-width:400px;width:100%;max-height:86vh;overflow-y:auto;text-align:center}
+.qopt{display:block;width:100%;text-align:left;padding:10px;margin-bottom:7px;background:#F5F5F5;border:2px solid #E0E0E0;border-radius:11px;font-size:13px;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="top"><div class="star" id="star-box">⭐ <span id="st">0</span></div><div class="langs"><button class="lbtn act" id="ru" onclick="ch('ru')">РУС</button><button class="lbtn" id="kz" onclick="ch('kz')">ҚАЗ</button></div></div>
+
+<div class="top">
+  <div class="brand" id="brand-name">🦉 Умняш</div>
+  <div class="top-r">
+    <div class="tbtn" onclick="openFiz()" id="tbtn">⏱ 15:00</div>
+    <div class="star">⭐ <span id="st">0</span></div>
+    <div class="langs">
+      <button class="lbtn act" id="ru" onclick="ch('ru')">РУС</button>
+      <button class="lbtn" id="kz" onclick="ch('kz')">ҚАЗ</button>
+    </div>
+  </div>
+</div>
+
 <div class="box">
-<div class="stage" id="im">
-<img src="characters_640x360.jpg" id="hero-img">
-<video id="hero-vid" autoplay loop muted playsinline></video>
-<div class="fx-layer" id="fx"></div>
+  <div class="stage" id="im">
+    <img src="characters_640x360.jpg" id="hero-img">
+    <video id="hero-vid" autoplay loop muted playsinline></video>
+    <div class="fx-layer" id="fx"></div>
+  </div>
+  <div class="msg" id="tx">Привет! Мы Принцесса, Мишка и Батыр из «Умняша»! Выбирай предмет 👇</div>
+  <button class="vbtn" id="vb" onclick="sp()">🔊 Послушать</button>
 </div>
-<div class="msg" id="tx">Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇</div>
-<button class="vbtn" id="vb" onclick="sp()">🔊 Послушать</button>
+<!-- 1. МАТЕМАТИКА -->
+<div class="mbox" id="mod1">
+  <div class="lvl">
+    <button class="lvbtn lvact" id="lv1" onclick="setLv(1)">1–2 класс</button>
+    <button class="lvbtn" id="lv2" onclick="setLv(2)">3–4 класс (Плитки)</button>
+  </div>
+  <div class="task" id="mtask">7 + 5 = ?</div>
+  <div id="m-cl">
+    <div class="mrow"><input type="number" id="minp" class="minp" placeholder="?"><button class="cbtn" onclick="chk()">✅ Проверить</button></div>
+  </div>
+  <div id="m-tl" style="display:none">
+    <div class="slot" id="slot">Нажимай на плитки 👇</div>
+    <div class="pool" id="pool"></div>
+    <div class="mrow"><button class="cbtn" style="background:#FF7043" onclick="clrTl()">🧹 Сброс</button><button class="cbtn" onclick="chkTl()">✅ Проверить</button></div>
+  </div>
+  <button class="hbtn" onclick="hint()">💡 Подсказка героев</button>
 </div>
-<div class="mbox" id="mbox"><div class="lvl"><button class="lvbtn lvact" id="lv1" onclick="setLv(1)">1–2 класс</button><button class="lvbtn" id="lv2" onclick="setLv(2)">3–4 класс</button></div><div class="task" id="mtask">7 + 5 = ?</div><div class="mrow"><input type="number" id="minp" class="minp" placeholder="?"><button class="cbtn" id="cbtn" onclick="chk()">✅ Проверить</button></div><button class="hbtn" id="hbtn" onclick="hint()">💡 Подсказка героев</button></div>
-<div class="kbox" id="kbox"><div class="kcard"><div class="kword" id="kword">Рақмет!</div><div class="ktr" id="ktr">Спасибо!</div></div><div class="mrow"><button class="cbtn" style="background:#29B6F6" id="kvb" onclick="spk()">🔊 Произнести</button><button class="cbtn" id="knxt" onclick="nxtK()">Следующее ➡️</button></div><button class="dbtn" id="kwin" onclick="win()">✅ Выучил(а) слово (+1 ⭐)</button></div>
-<div class="pbox" id="pbox"><input type="text" id="pinp" class="pinp" placeholder="Введи слово или букву (Ана, Әже, Мама)..." oninput="document.getElementById('sheet').innerText=this.value"><div class="sheet" id="sheet">Сәлем! Привет!</div><button class="dbtn" id="dbtn" onclick="win()">✅ Написал(а) в тетради (+1 ⭐)</button></div>
-<div class="rbox" id="rbox"><div class="rtext" id="rtext"></div><div class="mrow"><button class="cbtn" style="background:#29B6F6" id="rvb" onclick="spr()">🔊 Послушать</button><button class="cbtn" id="rnxt" onclick="nxtR()">Другой текст ➡️</button></div><button class="dbtn" id="rwin" onclick="win()">✅ Прочитал(а) вслух (+1 ⭐)</button></div>
-<div class="grid"><button class="card" id="m1" onclick="sub('m1')">🔢 Математика</button><button class="card" id="m2" onclick="sub('m2')">🇰🇿 Казахский</button><button class="card" id="m3" onclick="sub('m3')">✍️ Прописи</button><button class="card" id="m4" onclick="sub('m4')">📚 Чтение</button><button class="card full" id="pr" onclick="win()">👏 Похвала и звёздочка!</button><button class="card full" id="btn-bot-chat" onclick="openBotChat()" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;margin-top:10px">📸 Проверить фото / 🎤 Голос</button></div>
+
+<!-- 2. КАЗАХСКИЙ -->
+<div class="mbox" id="mod2">
+  <div class="lvl">
+    <button class="lvbtn lvact" id="km1" onclick="setKM(1)">Слова</button>
+    <button class="lvbtn" id="km2" onclick="setKM(2)">Мақал (Слово)</button>
+  </div>
+  <div id="kw-wrap">
+    <div style="background:#FFF3E0;border:2px solid #FFB74D;border-radius:14px;padding:12px;text-align:center;margin-bottom:8px">
+      <div style="font-size:22px;font-weight:bold;color:#E65100" id="kword">Рақмет!</div>
+      <div style="font-size:15px;color:#5D4037" id="ktr">Спасибо!</div>
+    </div>
+    <div class="mrow"><button class="cbtn" style="background:#29B6F6" onclick="spk()">🔊 Голос</button><button class="cbtn" onclick="nxtK()">Дальше ➡️</button></div>
+  </div>
+  <div id="kp-wrap" style="display:none">
+    <div class="rtext" id="kptext"></div>
+    <div class="pool" id="kpopts"></div>
+  </div>
+  <button class="dbtn" onclick="win()">✅ Выучил(а) (+1 ⭐)</button>
+</div>
+
+<!-- 3. ПРОПИСИ И КРАСНАЯ ПАСТА -->
+<div class="mbox" id="mod3">
+  <div class="lvl">
+    <button class="lvbtn lvact" id="pm1" onclick="setPM(1)">✍️ Прописи</button>
+    <button class="lvbtn" id="pm2" onclick="setPM(2)">🖊️ Красная паста</button>
+  </div>
+  <div id="pw-wrap">
+    <input type="text" id="pinp" class="pinp" placeholder="Введи слово (Ана, Әже, Мама)..." oninput="document.getElementById('sheet').innerText=this.value">
+    <div class="sheet" id="sheet">Сәлем! Привет!</div>
+  </div>
+  <div id="pr-wrap" style="display:none">
+    <p style="font-size:13px;margin:0 0 6px;color:#555">Нажми на слово с ошибкой:</p>
+    <div id="rsent" style="margin-bottom:8px"></div>
+    <button class="hbtn" onclick="nxtRed()">Следующее ➡️</button>
+  </div>
+  <button class="dbtn" onclick="win()">✅ Выполнил(а) (+1 ⭐)</button>
+</div>
+
+<!-- 4. ЧТЕНИЕ, СТИХИ И ЛИГА -->
+<div class="mbox" id="mod4">
+  <div class="lvl">
+    <button class="lvbtn lvact" id="rm1" onclick="setRM(1)">📚 Чтение</button>
+    <button class="lvbtn" id="rm2" onclick="setRM(2)">🎭 Стих</button>
+    <button class="lvbtn" id="rm3" onclick="setRM(3)">🏆 Лига</button>
+  </div>
+  <div id="rr-wrap">
+    <div class="rtext" id="rtext"></div>
+    <div class="mrow"><button class="cbtn" style="background:#29B6F6" onclick="spr()">🔊 Слушать</button><button class="cbtn" onclick="nxtR()">Дальше ➡️</button></div>
+  </div>
+  <div id="rp-wrap" style="display:none">
+    <div class="rtext" id="ptext"></div>
+    <div class="mrow"><button class="cbtn" style="background:#29B6F6" onclick="spPoem()">🔊 Интонация</button><button class="cbtn" style="background:#FF9800" onclick="hideWords()">🙈 Спрятать</button></div>
+  </div>
+  <div id="rl-wrap" style="display:none">
+    <div class="rtext" style="background:#FFF8E1;border-color:#FFD54F;color:#5D4037">
+      <strong>🏆 Бронзовая лига:</strong><br>1. 🥇 Амина — 45 ⭐<br>2. 🥈 Санжар — 38 ⭐<br>3. 🥉 <span id="lme">Ты</span> — <span id="lst">0</span> ⭐
+    </div>
+  </div>
+  <button class="dbtn" onclick="win()">✅ Прочитал(а) (+1 ⭐)</button>
+</div>
+
+<!-- 5. КАМЕРА И МИКРОФОН -->
+<div class="mbox" id="mod5">
+  <div class="mrow">
+    <label class="cbtn" style="background:#5C6BC0;text-align:center;display:block">📷 Фото тетради<input type="file" accept="image/*" capture="environment" style="display:none" onchange="onCam(this)"></label>
+    <button class="cbtn" style="background:#EC407A" onclick="onMic()">🎤 Микрофон</button>
+  </div>
+  <img id="cprev" style="width:100%;max-height:180px;border-radius:10px;display:none;margin-top:6px;object-fit:cover">
+  <div id="mstat" style="font-size:13px;font-weight:bold;color:#3949AB;margin-top:6px"></div>
+</div>
+
+<!-- КНОПКИ МЕНЮ -->
+<div class="grid">
+  <button class="card" id="m1" onclick="sub('mod1')">🔢 Математика</button>
+  <button class="card" id="m2" onclick="sub('mod2')">🇰🇿 Казахский</button>
+  <button class="card" id="m3" onclick="sub('mod3')">✍️ Прописи / Ошибки</button>
+  <button class="card" id="m4" onclick="sub('mod4')">📚 Чтение / Стихи</button>
+  <button class="card bcard" id="btal" onclick="openTal()">🎁 Бонус маме: Тест на таланты (9 вопросов)</button>
+  <button class="card full" id="pr" onclick="win()">👏 Похвала и звёздочка!</button>
+  <button class="card full" id="bcam" onclick="sub('mod5')" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff">📸 Камера тетради / 🎤 Голос</button>
+</div>
+
+<!-- ОКНА: ВХОД, ТЕСТ, ФИЗМИНУТКА -->
+<div class="modal open" id="auth-m">
+  <div class="mcard">
+    <div style="font-size:38px">🦉🐻👸</div>
+    <h3 style="margin:6px 0;color:#FF7043">Умняш / Зерек</h3>
+    <input type="text" id="cname" class="pinp" placeholder="Имя ребёнка (София / Әли)">
+    <input type="text" id="ccode" class="pinp" placeholder="Код доступа (например, TEST3)">
+    <button class="dbtn" style="background:#FF7043" onclick="goAuth(true)">🚀 Войти по коду</button>
+    <button class="dbtn" style="background:#29B6F6" onclick="goAuth(false)">🎁 Пробный вход (3 дня)</button>
+  </div>
+</div>
+
+<div class="modal" id="tal-m">
+  <div class="mcard">
+    <h3 style="margin:0 0 6px;color:#7E57C2">🎁 Тест на таланты</h3>
+    <div style="font-weight:bold;color:#FF7043;margin-bottom:6px" id="tstep">1 / 9</div>
+    <div style="font-size:15px;font-weight:bold;margin-bottom:10px" id="tq"></div>
+    <div id="topts"></div>
+    <button class="dbtn" style="background:#9E9E9E" onclick="clsM('tal-m')">Закрыть</button>
+  </div>
+</div>
+
+<div class="modal" id="fiz-m">
+  <div class="mcard">
+    <div style="font-size:44px">🤸‍♂️👀✋</div>
+    <h3 style="margin:6px 0;color:#0277BD">Школьная физминутка!</h3>
+    <p style="font-size:14px">1. Зажмурь глазки на 3 сек и поморгай.<br>2. Встряхни кистями рук.<br>3. Плавно наклони голову влево-вправо.</p>
+    <button class="dbtn" onclick="doneFiz()">✅ Я размялся! (+1 ⭐)</button>
+  </div>
+</div>
 <script>
-var l='ru',s=0,lv=1,ans=12,htxt='',ki=0,ri=0,curHero='princess',lastAudio='';
+var l='ru',s=0,lv=1,ans=12,htxt='',ki=0,ri=0,curHero='princess',lastAudio='',childName='София';
 var aud=new Audio(),sfx=new Audio();
 var wowSfx='A_short,_sharp_wow_s_%234-1797926705395.mp3';
-
 var snd={
   princess:{
-    ru:{
-      hello:'ElevenLabs_2026-12-22T04_01_20_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      great:'ElevenLabs_2026-12-22T04_08_47_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      try_again:'ElevenLabs_2026-12-22T04_09_44_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      check:'ElevenLabs_2026-12-22T04_11_33_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      bye:'ElevenLabs_2026-12-22T04_12_21_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      wow:'ElevenLabs_2026-12-22T07_47_16_Geet - Talkative girl next door_pvc_s50_sim75_v4.mp3'
-    },
-    kz:{
-      hello:'ElevenLabs_2026-12-22T04_13_37_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      great:'ElevenLabs_2026-12-22T04_15_21_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      try_again:'ElevenLabs_2026-12-22T04_16_31_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      check:'ElevenLabs_2026-12-22T04_17_49_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      bye:'ElevenLabs_2026-12-22T04_18_35_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',
-      wow:'ElevenLabs_2026-12-22T07_47_56_Geet - Talkative girl next door_pvc_s50_sim75_v4.mp3'
-    }
+    ru:{hello:'ElevenLabs_2026-12-22T04_01_20_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',great:'ElevenLabs_2026-12-22T04_08_47_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',try_again:'ElevenLabs_2026-12-22T04_09_44_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',check:'ElevenLabs_2026-12-22T04_11_33_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',wow:'ElevenLabs_2026-12-22T07_47_16_Geet - Talkative girl next door_pvc_s50_sim75_v4.mp3'},
+    kz:{hello:'ElevenLabs_2026-12-22T04_13_37_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',great:'ElevenLabs_2026-12-22T04_15_21_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',try_again:'ElevenLabs_2026-12-22T04_16_31_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',check:'ElevenLabs_2026-12-22T04_17_49_Jessica - Playful, Bright, Warm_pvc_s50_sim75_v4.mp3',wow:'ElevenLabs_2026-12-22T07_47_56_Geet - Talkative girl next door_pvc_s50_sim75_v4.mp3'}
   },
   batyr:{
-    ru:{
-      hello:'ElevenLabs_2026-12-22T04_34_46_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      great:'ElevenLabs_2026-12-22T04_38_59_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      try_again:'ElevenLabs_2026-12-22T04_39_50_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      check:'ElevenLabs_2026-12-22T04_59_14_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      bye:'ElevenLabs_2026-12-22T05_00_16_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      wow:'ElevenLabs_2026-12-22T07_43_52_Countdown Casey - Radio DJ_pvc_s50_sim75_v4.mp3'
-    },
-    kz:{
-      hello:'ElevenLabs_2026-12-22T05_03_24_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-            great:'ElevenLabs_2026-12-22T05_04_11_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      try_again:'ElevenLabs_2026-12-22T05_04_57_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      check:'ElevenLabs_2026-12-22T05_06_23_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      bye:'ElevenLabs_2026-12-22T05_07_19_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',
-      wow:'ElevenLabs_2026-12-22T07_44_35_Countdown Casey - Radio DJ_pvc_s50_sim75_v4.mp3'
-    }
+    ru:{hello:'ElevenLabs_2026-12-22T04_34_46_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',great:'ElevenLabs_2026-12-22T04_38_59_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',try_again:'ElevenLabs_2026-12-22T04_39_50_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',check:'ElevenLabs_2026-12-22T04_59_14_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',wow:'ElevenLabs_2026-12-22T07_43_52_Countdown Casey - Radio DJ_pvc_s50_sim75_v4.mp3'},
+    kz:{hello:'ElevenLabs_2026-12-22T05_03_24_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',great:'ElevenLabs_2026-12-22T05_04_11_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',try_again:'ElevenLabs_2026-12-22T05_04_57_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',check:'ElevenLabs_2026-12-22T05_06_23_Brad - Casual Customer Care_pvc_s50_sim75_v4.mp3',wow:'ElevenLabs_2026-12-22T07_44_35_Countdown Casey - Radio DJ_pvc_s50_sim75_v4.mp3'}
   },
   mishka:{
-    ru:{
-      hello:'ElevenLabs_2026-12-22T05_18_18_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      great:'ElevenLabs_2026-12-22T05_19_45_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      try_again:'ElevenLabs_2026-12-22T05_20_35_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      check:'ElevenLabs_2026-12-22T05_21_29_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      bye:'ElevenLabs_2026-12-22T05_25_11_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      wow:'ElevenLabs_2026-12-22T07_40_17_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3'
-    },
-    kz:{
-      hello:'ElevenLabs_2026-12-22T05_28_45_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      great:'ElevenLabs_2026-12-22T05_29_40_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      try_again:'ElevenLabs_2026-12-22T05_30_30_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      check:'ElevenLabs_2026-12-22T05_31_32_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      bye:'ElevenLabs_2026-12-22T05_32_23_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',
-      wow:'ElevenLabs_2026-12-22T07_41_02_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3'
-    }
+    ru:{hello:'ElevenLabs_2026-12-22T05_18_18_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',great:'ElevenLabs_2026-12-22T05_19_45_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',try_again:'ElevenLabs_2026-12-22T05_20_35_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',check:'ElevenLabs_2026-12-22T05_21_29_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',wow:'ElevenLabs_2026-12-22T07_40_17_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3'},
+    kz:{hello:'ElevenLabs_2026-12-22T05_28_45_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',great:'ElevenLabs_2026-12-22T05_29_40_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',try_again:'ElevenLabs_2026-12-22T05_30_30_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',check:'ElevenLabs_2026-12-22T05_31_32_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3',wow:'ElevenLabs_2026-12-22T07_41_02_Edgar - Gentle Cartoon Character_pvc_s50_sim75_v4.mp3'}
   }
 };
+var vids={mod1:'kling_20261221_VIDEO_Cute_3D_ca_5222_0.mp4',mod2:'kling_20261221_VIDEO_Cute_3D_ca_5222_0.mp4',mod3:'kling_20261221_VIDEO_Cute_3D_ca_5806_0.mp4',mod4:'kling_20261221_VIDEO_Friendly_3_5270_0.mp4'};
 
-var vids={
-  m1:'kling_20261221_VIDEO_Cute_3D_ca_5222_0.mp4',
-  m2:'kling_20261221_VIDEO_Cute_3D_ca_5222_0.mp4',
-  m3:'kling_20261221_VIDEO_Cute_3D_ca_5806_0.mp4',
-  m4:'kling_20261221_VIDEO_Friendly_3_5270_0.mp4'
-};
-var kw=[
-  {kz:'Сәлем! Қалың қалай?',ru:'Привет! Как дела?'},
-  {kz:'Рақмет! Көп рақмет!',ru:'Спасибо! Большое спасибо!'},
-  {kz:'Мен мектепке барамын',ru:'Я иду в школу'},
-  {kz:'Ана, Әке, Әже, Ата',ru:'Мама, Папа, Бабушка, Дедушка'},
-  {kz:'Бүгін ауа райы тамаша!',ru:'Сегодня отличная погода!'},
-  {kz:'Мен оқуды жақсы көремін',ru:'Я люблю учиться'}
+var sec=900;
+setInterval(function(){if(sec>0){sec--;var m=String(Math.floor(sec/60)).padStart(2,'0'),c=String(sec%60).padStart(2,'0');document.getElementById('tbtn').innerText='⏱ '+m+':'+c;}else{openFiz();sec=900;}},1000);
+function openFiz(){document.getElementById('fiz-m').classList.add('open');}
+function doneFiz(){clsM('fiz-m');sec=900;win();}
+function clsM(id){document.getElementById(id).classList.remove('open');}
+function goAuth(need){
+  if(need&&!document.getElementById('ccode').value.trim())return;
+  childName=document.getElementById('cname').value.trim()||(l=='ru'?'София':'Әли');
+  document.getElementById('lme').innerText=childName;
+  clsM('auth-m');playVoice('princess','hello');
+}
+
+var tTasks=[
+  {q:{ru:'2 км 500 м = ? м',kz:'2 км 500 м = ? м'},ans:'2500 м',tl:['2500','250','м','км']},
+  {q:{ru:'Уравнение: x больше 15 на 7',kz:'Теңдеу: x саны 15-тен 7-ге артық'},ans:'x − 15 = 7',tl:['x','15','7','−','+','=']},
+  {q:{ru:'3 кг 200 г = ? г',kz:'3 кг 200 г = ? г'},ans:'3200 г',tl:['3200','320','г','кг']},
+  {q:{ru:'20 + 5 × 4 (первое действие?)',kz:'20 + 5 × 4 (бірінші амал?)'},ans:'5 × 4',tl:['20 + 5','5 × 4','20 × 4']}
 ];
-var rt={
-  ru:[
-    'У Лукоморья дуб зелёный; златая цепь на дубе том: и днём и ночью кот учёный всё ходит по цепи кругом...',
-    'Белая берёза под моим окном принакрылась снегом, точно серебром.',
-    'Скороговорка: От топота копыт пыль по полю летит! (Повтори 3 раза быстро и чётко!)'
-  ],
-  kz:[
-    'Отан — оттан да ыстық, туған жер — тұғырың. (Абай атамыздың өсиеті)',
-    'Ақ қар жауды далаға, қыс келді ғой балаға. Шаңғы теуіп ойнаймыз, қызыққа еш тоймаймыз!',
-    'Жаңылтпаш: Ара, ара, аралар, орман бойын аралар. (3 рет тез әрі анық айтып көр!)'
-  ]
-};
-var d={
-  ru:{
-    tx:'Привет! Мы Принцесса, Мишка и Батыр! Поможем с домашкой, как мама! Выбирай предмет 👇',
-    vb:'🔊 Послушать',m1:'🔢 Математика',m2:'🇰🇿 Казахский',m3:'✍️ Прописи',m4:'📚 Чтение',
-    pr:'👏 Похвала и звёздочка!',dbtn:'✅ Написал(а) в тетради (+1 ⭐)',
-    ph:'Введи слово или букву (Ана, Әже, Мама)...',lv1:'1–2 класс',lv2:'3–4 класс',
-    cbtn:'✅ Проверить',hbtn:'💡 Подсказка героев',kvb:'🔊 Произнести',knxt:'Следующее ➡️',
-    kwin:'✅ Выучил(а) слово (+1 ⭐)',rvb:'🔊 Послушать',rnxt:'Другой текст ➡️',
-    rwin:'✅ Прочитал(а) вслух (+1 ⭐)',bad:'Почти! Попробуй ещё раз или нажми подсказку 💡',
-    w:'Вау! Супер! Принцесса, Мишка и Батыр хлопают и подмигивают! 👏😉⭐',
-    wowText:'👏 Вау! Супер! 😉',
-    s:{m1:'Батыр поможет решить задачку по математике!',m2:'Батыр научит тебя красивым фразам на казахском!',m3:'Принцесса покажет, как аккуратно написать в тетради!',m4:'Мишка послушает, как выразительно ты читаешь!'}
-  },
-  kz:{
-    tx:'Сәлем! Біз Ханшайым, Қонжық және Батырмыз! Сабағыңа анаңдай көмектесеміз! Пәнді таңда 👇',
-    vb:'🔊 Тыңдау',m1:'🔢 Математика',m2:'🇰🇿 Қазақ тілі',m3:'✍️ Көркем жазу',m4:'📚 Әдебиеттік оқу',
-    pr:'👏 Мақтау мен жұлдызша!',dbtn:'✅ Дәптерге жаздым (+1 ⭐)',
-    ph:'Сөз немесе әріп жаз (Ана, Әже, Батыр)...',lv1:'1–2 сынып',lv2:'3–4 сынып',
-    cbtn:'✅ Тексеру',hbtn:'💡 Көмек сұрау',kvb:'🔊 Айтып беру',knxt:'Келесі сөз ➡️',
-    kwin:'✅ Сөзді жаттадым (+1 ⭐)',rvb:'🔊 Тыңдау',rnxt:'Басқа мәтін ➡️',
-    rwin:'✅ Мәнерлеп оқыдым (+1 ⭐)',bad:'Аз қалды! Тағы байқап көр немесе көмекті бас 💡',
-    w:'Уау! Керемет! Ханшайым, Қонжық және Батыр қол соғып, көз қысады! 👏😉⭐',
-    wowText:'👏 Уау! Керемет! 😉',
-    s:{m1:'Батыр математика есебін бірге шығаруға көмектеседі!',m2:'Батырмен бірге қазақша сөздерді қайталайық!',m3:'Ханшайым дәптерге әдемі жазуды үйретеді!',m4:'Қонжық мәтінді мәнерлеп оқығаныңды тыңдайды!'}
-  }
-};
-
-function playVoice(hero,type){
-  if('speechSynthesis' in window) speechSynthesis.cancel();
-  var h=hero||curHero||'princess';
-  var file=(snd[h]&&snd[h][l]&&snd[h][l][type])?snd[h][l][type]:snd.princess[l].hello;
-  lastAudio=file;
-  aud.pause();
-  aud.currentTime=0;
-  aud.src=file;
-  aud.play().catch(function(){});
-}
-
-function celebrateFX(){
-  var fx=document.getElementById('fx');
-  fx.innerHTML='<div class="wow-badge">'+d[l].wowText+'</div>';
-  var icons=['👏','😉','✨','🌟','👏','😉'];
-  for(var i=0;i<icons.length;i++){
-    var el=document.createElement('div');
-    el.className='sticker';
-    el.innerText=icons[i];
-    el.style.left=(12+i*14)+'%';
-    el.style.bottom='15px';
-    el.style.animationDelay=(i*0.12)+'s';
-    fx.appendChild(el);
-  }
-  sfx.pause();
-  sfx.currentTime=0;
-  sfx.src=wowSfx;
-  sfx.play().catch(function(){});
-  setTimeout(function(){fx.innerHTML='';},1900);
-}
-
-function showHero(k){
-  var img=document.getElementById('hero-img');
-  var vid=document.getElementById('hero-vid');
-  if(k&&vids[k]){
-    img.style.display='none';
-    vid.src=vids[k];
-    vid.style.display='block';
-    vid.play().catch(function(){});
-  }else{
-    vid.pause();
-    vid.style.display='none';
-    img.style.display='block';
-  }
-}
-function anim(){
-  var e=document.getElementById('im');
-  e.classList.remove('jump');
-  void e.offsetWidth;
-  e.classList.add('jump');
-}
-function ch(x){
-  l=x;
-  document.getElementById('ru').className=x=='ru'?'lbtn act':'lbtn';
-  document.getElementById('kz').className=x=='kz'?'lbtn act':'lbtn';
-  for(var k in d[x]){
-    if(document.getElementById(k)&&k!='s'&&k!='wowText'){document.getElementById(k).innerText=d[x][k]}
-  }
-  document.getElementById('pinp').placeholder=d[x].ph;
-  curHero='princess';
-  showHero(null);gen();showR();anim();
-  playVoice('princess','hello');
-}
-function sub(k){
-  document.getElementById('tx').innerText=d[l].s[k];
-  document.getElementById('mbox').style.display=k=='m1'?'block':'none';
-  document.getElementById('kbox').style.display=k=='m2'?'block':'none';
-  document.getElementById('pbox').style.display=k=='m3'?'block':'none';
-  document.getElementById('rbox').style.display=k=='m4'?'block':'none';
-  if(k=='m1'||k=='m2') curHero='batyr';
-  else if(k=='m3') curHero='princess';
-  else if(k=='m4') curHero='mishka';
-  showHero(k);
-  if(k=='m1')gen();
-  if(k=='m2')showK();
-  if(k=='m4')showR();
-  anim();
-  playVoice(curHero,'hello');
-}
-function setLv(n){
-  lv=n;
-  document.getElementById('lv1').className=n==1?'lvbtn lvact':'lvbtn';
-  document.getElementById('lv2').className=n==2?'lvbtn lvact':'lvbtn';
-  gen();
-}
+var ti=0,utl=[];
+function setLv(n){lv=n;document.getElementById('lv1').className=n==1?'lvbtn lvact':'lvbtn';document.getElementById('lv2').className=n==2?'lvbtn lvact':'lvbtn';document.getElementById('m-cl').style.display=n==1?'block':'none';document.getElementById('m-tl').style.display=n==2?'block':'none';gen();}
 function gen(){
-  var a,b;
-  if(lv==1){
-    a=Math.floor(Math.random()*9)+4;
-    b=Math.floor(Math.random()*8)+2;
-    if(Math.random()>0.4){
-      ans=a+b;
-      document.getElementById('mtask').innerText=a+' + '+b+' = ?';
-      htxt=l=='ru'?'Дополни '+a+' до 10, а потом прибавь остаток!':a+' санын 10-ға дейін толықтыр да, қалғанын қос!';
-    }else{
-      if(a<b){var t=a;a=b;b=t}
-      ans=a-b;
-      document.getElementById('mtask').innerText=a+' − '+b+' = ?';
-      htxt=l=='ru'?'Вычитай по частям: сначала до 10, потом остальное!':'Бөліп азайт: алдымен 10-ға дейін, сосын қалғанын!';
-    }
-  }else{
-    if(Math.random()>0.5){
-      a=Math.floor(Math.random()*7)+3;
-      b=Math.floor(Math.random()*8)+2;
-      ans=a*b;
-      document.getElementById('mtask').innerText=a+' × '+b+' = ?';
-      htxt=l=='ru'?'Сложи число '+a+' само с собой '+b+' раз(а)!':a+' санын өзіне '+b+' рет қос!';
-    }else{
-      a=Math.floor(Math.random()*30)+15;
-      b=Math.floor(Math.random()*25)+12;
-      ans=a+b;
-      document.getElementById('mtask').innerText=a+' + '+b+' = ?';
-      htxt=l=='ru'?'Сначала сложи десятки, потом единицы!':'Алдымен ондықтарды, сосын бірліктерді қос!';
-    }
-  }
-  document.getElementById('minp').value='';
+  if(lv==1){var a=Math.floor(Math.random()*9)+4,b=Math.floor(Math.random()*8)+2;ans=a+b;document.getElementById('mtask').innerText=a+' + '+b+' = ?';htxt=l=='ru'?'Дополни '+a+' до 10!':a+' санын 10-ға толықтыр!';document.getElementById('minp').value='';}
+  else{var t=tTasks[ti%tTasks.length];document.getElementById('mtask').innerText=t.q[l];utl=[];document.getElementById('slot').innerText='👇';var p=document.getElementById('pool');p.innerHTML='';t.tl.forEach(function(x){var b=document.createElement('button');b.className='tile';b.innerText=x;b.onclick=function(){utl.push(x);document.getElementById('slot').innerText=utl.join(' ');};p.appendChild(b);});htxt=l=='ru'?'Собери из плиток!':'Плиткалардан құрастыр!';}
 }
-function hint(){
-  document.getElementById('tx').innerText='💡 '+htxt;
-  anim();
-  playVoice(curHero,'check');
-}
-function chk(){
-  var v=parseInt(document.getElementById('minp').value);
-  if(v===ans){win();setTimeout(gen,1400)}
-  else{
-    document.getElementById('tx').innerText=d[l].bad;
-    anim();
-    playVoice(curHero,'try_again');
-  }
-}
-function showK(){
-  document.getElementById('kword').innerText=kw[ki].kz;
-  document.getElementById('ktr').innerText=kw[ki].ru;
-}
-function nxtK(){ki=(ki+1)%kw.length;showK();anim()}
-function spk(){
-  aud.pause();
-  var u=new SpeechSynthesisUtterance(kw[ki].kz);
-  u.lang='kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u);anim();
-}
-function showR(){document.getElementById('rtext').innerText=rt[l][ri%rt[l].length]}
-function nxtR(){ri++;showR();anim()}
-function spr(){
-  aud.pause();
-  var u=new SpeechSynthesisUtterance(document.getElementById('rtext').innerText);
-  u.lang=l=='ru'?'ru-RU':'kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u);anim();
-}
-function win(){
-  s++;
-  document.getElementById('st').innerText=s;
-  document.getElementById('tx').innerText=d[l].w;
-  anim();
-  celebrateFX();
-  playVoice(curHero,'wow');
-}
-function sp(){
-  anim();
-  if(lastAudio){
-    aud.pause();
-    aud.currentTime=0;
-    aud.src=lastAudio;
-    aud.play().catch(function(){});
-  }else{
-    playVoice('princess','hello');
-  }
-}
-function openBotChat(){
-var tg = window.Telegram && window.Telegram.WebApp;
-var url = 'https://t.me/princess_mishka_bot';
-if(tg){
-  if(tg.openTelegramLink) tg.openTelegramLink(url);
-  if(tg.close) setTimeout(function(){ tg.close(); }, 150);
-} else {
-  window.open(url, '_blank');
-}
-}
-</script>
-</body>
-</html>
+function clrTl(){utl=[];document.getElementById('slot').innerText='👇';}
+function chkTl(){if(utl.join(' ')===tTasks[ti%tTasks.length].ans){win();ti++;setTimeout(gen,1200);}else playVoice(curHero,'try_again');}
 
+var kw=[{kz:'Сәлем! Қалың қалай?',ru:'Привет! Как дела?'},{kz:'Рақмет! Көп рақмет!',ru:'Спасибо!'},{kz:'Мен мектепке барамын',ru:'Я иду в школу'}];
+var prov=[{h:'Отан — ___ да ыстық',a:'оттан',o:['оттан','судан','қардан']},{h:'Еңбек түбі — ___',a:'береке',o:['береке','мереке','көлеңке']}];
+var pi=0;
+function setKM(m){document.getElementById('km1').className=m==1?'lvbtn lvact':'lvbtn';document.getElementById('km2').className=m==2?'lvbtn lvact':'lvbtn';document.getElementById('kw-wrap').style.display=m==1?'block':'none';document.getElementById('kp-wrap').style.display=m==2?'block':'none';if(m==2)rndP();}
+function rndP(){var p=prov[pi%prov.length];document.getElementById('kptext').innerText=p.h;var b=document.getElementById('kpopts');b.innerHTML='';p.o.forEach(function(x){var bt=document.createElement('button');bt.className='tile';bt.innerText=x;bt.onclick=function(){if(x===p.a){win();pi++;setTimeout(rndP,1100);}else playVoice('batyr','try_again');};b.appendChild(bt);});}
+
+var rTasks=[{ru:['Малыш','бижит','по','дорожке'],kz:['Бала','мектепке','барат','келеді'],bad:1,fix:{ru:'бежит',kz:'бара'}},{ru:['В','лису','растут','грибы'],kz:['Аспанда','жұлдыз','жанат','тұр'],bad:1,fix:{ru:'лесу',kz:'жанып'}}];
+var rdi=0;
+function setPM(m){document.getElementById('pm1').className=m==1?'lvbtn lvact':'lvbtn';document.getElementById('pm2').className=m==2?'lvbtn lvact':'lvbtn';document.getElementById('pw-wrap').style.display=m==1?'block':'none';document.getElementById('pr-wrap').style.display=m==2?'block':'none';if(m==2)rndR();}
+function rndR(){var it=rTasks[rdi%rTasks.length],box=document.getElementById('rsent');box.innerHTML='';it[l].forEach(function(w,i){var sp=document.createElement('span');sp.className='rword';sp.innerText=w;sp.onclick=function(){if(i===it.bad){sp.className='rword rfixed';sp.innerHTML='<s>'+w+'</s> <b>'+it.fix[l]+'</b>';win();}else playVoice('princess','try_again');};box.appendChild(sp);});}
+function nxtRed(){rdi++;rndR();}
+
+var rt={ru:['У Лукоморья дуб зелёный; златая цепь на дубе том...','Белая берёза под моим окном принакрылась снегом, точно серебром.'],kz:['Отан — оттан да ыстық, туған жер — тұғырың.','Ақ қар жауды далаға, қыс келді ғой балаға.']};
+var phLvl=0;
+function setRM(m){document.getElementById('rm1').className=m==1?'lvbtn lvact':'lvbtn';document.getElementById('rm2').className=m==2?'lvbtn lvact':'lvbtn';document.getElementById('rm3').className=m==3?'lvbtn lvact':'lvbtn';document.getElementById('rr-wrap').style.display=m==1?'block':'none';document.getElementById('rp-wrap').style.display=m==2?'block':'none';document.getElementById('rl-wrap').style.display=m==3?'block':'none';document.getElementById('lst').innerText=s;if(m==2)hideWords();}
+function hideWords(){phLvl++;var base=l=='ru'?'Белая берёза под моим окном принакрылась снегом, точно серебром.':'Ақ қар жауды далаға, қыс келді ғой балаға.';document.getElementById('ptext').innerText=base.split(' ').map(function(w,i){return(i%2===phLvl%2)?'___':w;}).join(' ');}
+function spPoem(){var u=new SpeechSynthesisUtterance(l=='ru'?'Белая берёза под моим окном принакрылась снегом, точно серебром.':'Ақ қар жауды далаға, қыс келді ғой балаға.');u.lang=l=='ru'?'ru-RU':'kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u);}
+
+function onCam(inp){if(!inp.files[0])return;var im=document.getElementById('cprev');im.src=URL.createObjectURL(inp.files[0]);im.style.display='block';document.getElementById('mstat').innerText='✅ Фото загружено! Герои хвалят!';win();}
+function onMic(){var st=document.getElementById('mstat'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){st.innerText='🎤 Слушаю... Скажи ответ!';setTimeout(win,1500);return;}var r=new SR();r.lang=l=='ru'?'ru-RU':'kk-KZ';st.innerText='🔴 Говори...';r.onresult=function(e){st.innerText='🗣 «'+e.results[0][0].transcript+'»';win();};r.start();}
+
+var tQ=[
+  {ru:'Детали конструктора или фломастеры?',kz:'Құрастырғыш па, әлде фломастер ме?',o:[{t:'logic',ru:'Конструктор',kz:'Құрастырғыш'},{t:'creative',ru:'Фломастеры',kz:'Фломастерлер'}]},
+  {ru:'Что интереснее в сказке?',kz:'Ертегіде не қызығырақ?',o:[{t:'logic',ru:'Загадки и логика',kz:'Жұмбақтар'},{t:'creative',ru:'Герои и эмоции',kz:'Кейіпкерлер'}]},
