@@ -329,6 +329,122 @@ function renderTal(){
  });
 }
 (function(){try{if(localStorage.getItem('um_user'))clsM('auth-m');}catch(e){}})();
+var stars = 0;
+function speakTxt(t){
+  try{
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = (typeof lang!=='undefined' && lang==='kz') ? 'kk-KZ' : 'ru-RU';
+      window.speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+function setLang(l){
+  lang = l;
+  var ruB = document.getElementById('ru'), kzB = document.getElementById('kz');
+  if(ruB) ruB.classList.toggle('act', l==='ru');
+  if(kzB) kzB.classList.toggle('act', l==='kz');
+  var tx = document.getElementById('tx');
+  if(tx) tx.textContent = l==='kz' ? 'Сәлем! Сабаққа дайынсың ба?' : 'Привет! Выбери предмет и начнём!';
+}
+function sub(id){
+  document.querySelectorAll('.mbox').forEach(function(m){ m.style.display='none'; });
+  var el = document.getElementById(id);
+  if(el){
+    el.style.display = 'block';
+    el.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  var names = {
+    mod1: {ru:'Математика! Реши пример ниже:', kz:'Математика! Төмендегі есепті шығар:'},
+    mod2: {ru:'Казахский язык! Послушай слово:', kz:'Қазақ тілі! Сөзді тыңда:'},
+    mod3: {ru:'Прописи! Напиши красивую букву:', kz:'Көркем жазу! Әдемі әріп жаз:'},
+    mod4: {ru:'Чтение и стихи! Прочитай вслух:', kz:'Оқу және өлеңдер! Дауыстап оқы:'},
+    mod5: {ru:'Сфотографируй тетрадь или нажми микрофон:', kz:'Дәптерді суретке түсір немесе микрофонды бас:'}
+  };
+  var tx = document.getElementById('tx');
+  var l = (typeof lang!=='undefined') ? lang : 'ru';
+  if(tx && names[id]) tx.textContent = names[id][l];
+}
+function win(){
+  stars++;
+  var st = document.getElementById('st'); if(st) st.textContent = stars;
+  var lst = document.getElementById('lst'); if(lst) lst.textContent = stars;
+  var msg = (typeof lang!=='undefined' && lang==='kz') ? 'Жарайсың! +1 жұлдыз!' : 'Умница! +1 звёздочка!';
+  var tx = document.getElementById('tx'); if(tx) tx.textContent = msg;
+  speakTxt(msg);
+}
+function hint(){
+  var msg = (typeof lang!=='undefined' && lang==='kz') ? 'Саусақтарыңмен санап көр!' : 'Посчитай по пальчикам или по шагам!';
+  var tx = document.getElementById('tx'); if(tx) tx.textContent = msg;
+  speakTxt(msg);
+}
+function setLv(n){
+  var l1 = document.getElementById('lv1'), l2 = document.getElementById('lv2');
+  var c1 = document.getElementById('m-cl'), c2 = document.getElementById('m-tl');
+  if(l1) l1.classList.toggle('lvact', n===1);
+  if(l2) l2.classList.toggle('lvact', n===2);
+  if(c1) c1.style.display = n===1 ? 'block' : 'none';
+  if(c2) c2.style.display = n===2 ? 'block' : 'none';
+}
+function setKM(n){
+  var k1 = document.getElementById('km1'), k2 = document.getElementById('km2');
+  var w1 = document.getElementById('kw-wrap'), w2 = document.getElementById('kp-wrap');
+  if(k1) k1.classList.toggle('lvact', n===1);
+  if(k2) k2.classList.toggle('lvact', n===2);
+  if(w1) w1.style.display = n===1 ? 'block' : 'none';
+  if(w2) w2.style.display = n===2 ? 'block' : 'none';
+}
+function setPM(n){
+  var p1 = document.getElementById('pm1'), p2 = document.getElementById('pm2');
+  var w1 = document.getElementById('pw-wrap'), w2 = document.getElementById('pr-wrap');
+  if(p1) p1.classList.toggle('lvact', n===1);
+  if(p2) p2.classList.toggle('lvact', n===2);
+  if(w1) w1.style.display = n===1 ? 'block' : 'none';
+  if(w2) w2.style.display = n===2 ? 'block' : 'none';
+}
+function setRM(n){
+  ['rm1','rm2','rm3'].forEach(function(id,i){
+    var b = document.getElementById(id); if(b) b.classList.toggle('lvact', n===(i+1));
+  });
+  var w1 = document.getElementById('rr-wrap'), w2 = document.getElementById('rp-wrap'), w3 = document.getElementById('rl-wrap');
+  if(w1) w1.style.display = n===1 ? 'block' : 'none';
+  if(w2) w2.style.display = n===2 ? 'block' : 'none';
+  if(w3) w3.style.display = n===3 ? 'block' : 'none';
+}
+var rList = ['Мама мыла раму.', 'Кот спит на тёплом коврике.', 'Қазақстан — менің Отаным!'], rIdx = 0;
+function nxtR(){
+  rIdx = (rIdx + 1) % rList.length;
+  var rt = document.getElementById('rtext'); if(rt) rt.textContent = rList[rIdx];
+}
+function spr(){
+  var rt = document.getElementById('rtext'); speakTxt(rt ? rt.textContent : rList[0]);
+}
+function spPoem(){
+  var pt = document.getElementById('ptext'); speakTxt(pt ? pt.textContent : 'У лукоморья дуб зелёный...');
+}
+function hideWords(){
+  var pt = document.getElementById('ptext');
+  if(pt) pt.style.opacity = (pt.style.opacity==='0.25') ? '1' : '0.25';
+}
+function onCam(inp){
+  if(inp.files && inp.files[0]){
+    var img = document.getElementById('cprev');
+    if(img){ img.src = URL.createObjectURL(inp.files[0]); img.style.display = 'block'; }
+    var tx = document.getElementById('tx');
+    if(tx) tx.textContent = 'Фото загружено! Отличная работа в тетради!';
+  }
+}
+function onMic(){
+  var tx = document.getElementById('tx');
+  if(tx) tx.textContent = 'Микрофон слушает! Прочитай ответ вслух...';
+  speakTxt('Я тебя внимательно слушаю!');
+}
+window.addEventListener('DOMContentLoaded', function(){
+  var rt = document.getElementById('rtext'); if(rt && !rt.textContent.trim()) rt.textContent = rList[0];
+  var vb = document.getElementById('vb');
+  if(vb) vb.onclick = function(){ var tx=document.getElementById('tx'); if(tx) speakTxt(tx.textContent); };
+});
 </script>
 </body>
 </html>
